@@ -569,7 +569,10 @@ class TestLiveUpdates:
                 assert ("live", FEED) not in hub.cache
                 with pytest.raises(HubError):
                     await hub.read_resource("live", FEED)
-                assert hub.is_live("live")  # re-subscribed with the new resource list
+                # the stream is closed and reopened with the new resource list; that takes a moment (longer on Windows)
+                await hub.wait_for(
+                    lambda: hub.is_live("live") and any(e.startswith("resources changed live") for e in hub.events)
+                )
                 assert any(e.startswith("stale live") for e in hub.events)
 
         run(main)
