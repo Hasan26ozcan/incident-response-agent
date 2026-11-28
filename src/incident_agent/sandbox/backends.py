@@ -39,6 +39,7 @@ NETWORK, FILESYSTEM, PROCESSES, ENV, TIME, OUTPUT, CAPS = (
     "output",
     "caps",
 )
+MEMORY = "memory"
 MB = 1024 * 1024
 DEFAULT_IMAGE = "python:3.13-slim"
 
@@ -469,7 +470,7 @@ def docker_run_argv(docker: str, container: str, image: str, spec: ExecSpec) -> 
 
 class DockerBackend:
     name = "docker"
-    guarantees = frozenset({ENV, TIME, OUTPUT, NETWORK, FILESYSTEM, PROCESSES, CAPS})
+    guarantees = frozenset({ENV, TIME, OUTPUT, NETWORK, FILESYSTEM, PROCESSES, CAPS, MEMORY})
 
     def __init__(self, docker: str | None = None, image: str | None = None) -> None:
         self._docker = docker or shutil.which("docker")

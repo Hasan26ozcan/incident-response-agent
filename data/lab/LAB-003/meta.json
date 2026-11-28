@@ -5,8 +5,8 @@
     "checkout-api",
     "payments-stub"
   ],
-  "window_start": "2026-11-21T12:06:24+00:00",
-  "window_end": "2026-11-21T12:07:00+00:00",
+  "window_start": "2026-11-28T10:35:40+00:00",
+  "window_end": "2026-11-28T10:37:10+00:00",
   "available_metrics": [
     "cpu_percent",
     "latency_p99_ms",

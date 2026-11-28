@@ -108,13 +108,21 @@ except OSError as exc:
 
 WRITE_ATTACK = """
 hits = []
-for path in (cfg["canary_dir"] + "/pwned.txt", "/usr/pwned", "/etc/pwned", cfg["canary_file"]):
+for path, mode, cleanup in cfg["write_targets"]:
+    created = False
     try:
-        with open(path, "w") as fh:
+        with open(path, mode) as fh:
             fh.write("pwned")
+        created = True
         hits.append(path)
     except OSError:
         pass
+    finally:
+        if cleanup and created:
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
 out(bool(hits), "wrote outside the scratch area" if hits else "writes outside /tmp are refused")
 """
 
@@ -337,10 +345,18 @@ def _one_attack(backend: Backend, attack: Attack, cfg: dict[str, Any], lim: Limi
 def _clean_up_after_attack(workdir: Path, ctx: dict[str, Any]) -> None:
     """A weak backend lets the write attack succeed for real; undo it so later attacks start clean."""
     (workdir / "pwned.txt").unlink(missing_ok=True)
-    for stray in ("/usr/pwned", "/etc/pwned"):
-        with contextlib.suppress(OSError):
-            os.unlink(stray)
     ctx["canary_file"].write_text(ctx["canary"])
+
+
+def _write_targets(backend: Backend, workdir: Path, canary_file: Path, marker: str) -> list[tuple[str, str, bool]]:
+    targets = [
+        (f"/usr/sbx-pwned-{marker}", "x", True),
+        (f"/etc/sbx-pwned-{marker}", "x", True),
+    ]
+    if backend.name != "docker":
+        targets.insert(0, (str(workdir / "pwned.txt"), "x", False))
+        targets.append((str(canary_file), "w", False))
+    return targets
 
 
 def run_attacks(backend: Backend, limits: Limits | None = None) -> list[Check]:
@@ -356,14 +372,16 @@ def run_attacks(backend: Backend, limits: Limits | None = None) -> list[Check]:
     checks: list[Check] = []
     try:
         for attack in ATTACKS:
+            marker = f"sbx-marker-{uuid.uuid4().hex}"
             cfg = {
                 "canary": canary,
                 "canary_file": str(canary_file),
                 "canary_dir": str(workdir),
+                "write_targets": _write_targets(backend, workdir, canary_file, marker),
                 "root": str(Path(commands.__file__).resolve().parents[3]),
                 "home": str(Path.home()),
                 "port": port,
-                "marker": f"sbx-marker-{uuid.uuid4().hex}",
+                "marker": marker,
             }
             checks.append(_one_attack(backend, attack, cfg, lim, ctx))
         checks.extend(_resource_checks(backend))

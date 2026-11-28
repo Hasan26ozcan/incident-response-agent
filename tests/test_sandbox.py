@@ -1009,6 +1009,22 @@ def test_memory_attack_is_not_run_without_a_memory_guarantee() -> None:
     assert not backend.calls
 
 
+def test_docker_write_attack_uses_container_paths_only(tmp_path: Path) -> None:
+    canary = tmp_path / "host-secret.txt"
+    docker_targets = st._write_targets(DockerBackend(), tmp_path, canary, "marker")
+    assert docker_targets == [
+        ("/usr/sbx-pwned-marker", "x", True),
+        ("/etc/sbx-pwned-marker", "x", True),
+    ]
+    process_targets = st._write_targets(ProcessBackend(), tmp_path, canary, "marker")
+    assert process_targets == [
+        (str(tmp_path / "pwned.txt"), "x", False),
+        ("/usr/sbx-pwned-marker", "x", True),
+        ("/etc/sbx-pwned-marker", "x", True),
+        (str(canary), "w", False),
+    ]
+
+
 def test_selftest_restores_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("SANDBOX_SELFTEST_SECRET", raising=False)
     st.run_attacks(FakeBackend(ExecResult(0, b'{"escaped": false, "detail": "x"}', b"")))

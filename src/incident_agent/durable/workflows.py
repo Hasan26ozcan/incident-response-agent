@@ -59,6 +59,7 @@ class Deps:
 
     backend_factory: Callable[[], Backend] = field(default=lambda: select_backend())
     data_loader: Callable[[str], dict[str, Any]] | None = None
+    diagnoser: Callable[[str, dict[str, Any]], dict[str, Any]] | None = None
     retry: RetryPolicy = field(default_factory=lambda: RetryPolicy(max_attempts=3, initial_delay=0.2, max_delay=2.0))
     approval_timeout: float = 300.0
     signer: Any = None  # security.ApprovalSigner: the key the approval gate seals decisions with
@@ -116,6 +117,8 @@ def make_triage(deps: Deps) -> Callable[[StepContext], dict[str, Any]]:
 def make_diagnose(deps: Deps) -> Callable[[StepContext], dict[str, Any]]:
     def diagnose(ctx: StepContext) -> dict[str, Any]:
         triage = ctx.results["triage"]
+        if deps.diagnoser is not None:
+            return deps.diagnoser(triage["incident_id"], triage)
         data = _load(deps, triage["incident_id"])
         errors = [_text(e) for e in data.get("logs") or [] if e.get("level") == "ERROR"]
         category, evidence = "unknown", ""
