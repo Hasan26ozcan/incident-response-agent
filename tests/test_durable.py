@@ -927,7 +927,9 @@ def test_cli_reject_cancel_and_failures(
 def test_cli_demo_kills_a_real_process_and_resumes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--root", str(tmp_path), "demo"]) == 0
     out = capsys.readouterr().out
-    assert "worker exit code: -9" in out and "resumed without repeating any finished step" in out
+    # POSIX reports the kill signal as -9; Windows has no signals and reports TerminateProcess's own code
+    killed = "worker exit code: -9" in out if os.name == "posix" else "worker exit code:" in out
+    assert killed and "resumed without repeating any finished step" in out
     assert "'triage': 1, 'diagnose': 1, 'plan_action': 1" in out
 
 

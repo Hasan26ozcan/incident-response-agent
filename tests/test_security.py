@@ -521,6 +521,8 @@ def test_attacks_notice_when_a_defence_is_removed(monkeypatch: pytest.MonkeyPatc
         ),
     }
     for aid, patch in cases.items():
+        if aid == "APP-06" and os.name != "posix":
+            continue  # key-file permissions are POSIX-only: the attack reports 'skipped' elsewhere, so it cannot notice
         with monkeypatch.context() as m:
             assert vulnerable_after(m, aid, patch) == "vulnerable", f"{aid} did not notice its defence being removed"
 

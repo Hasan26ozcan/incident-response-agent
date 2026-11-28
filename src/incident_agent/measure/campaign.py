@@ -23,6 +23,8 @@ CALLS_PER_INCIDENT = {
 }
 
 G20, G120, MISTRAL = "groq/openai/gpt-oss-20b", "groq/openai/gpt-oss-120b", "mistral/mistral-large-latest"
+# OpenRouter free-tier ids (":free" suffix). Verify them on openrouter.ai/models?q=free before a run; ids change.
+GEMMA26, GEMMA31 = "openrouter/google/gemma-4-26b-a4b-it:free", "openrouter/google/gemma-4-31b-it:free"
 
 
 @dataclass(frozen=True)
@@ -43,6 +45,12 @@ CAMPAIGNS: dict[str, tuple[Config, ...]] = {
         Config("react-20b", "llm_react", G20),
         Config("react-120b", "llm_react", G120),
         Config("react-cascade", "llm_react", f"cascade:{G20}>{G120}"),
+    ),
+    "openrouter": (
+        Config("react-gemma-26b", "llm_react", GEMMA26),
+        Config("react-gemma-31b", "llm_react", GEMMA31),
+        Config("react-120b", "llm_react", G120),
+        Config("react-gemma-cascade", "llm_react", f"cascade:{GEMMA26}>{GEMMA31}"),
     ),
     "agents": (
         Config("react-120b", "llm_react", G120),

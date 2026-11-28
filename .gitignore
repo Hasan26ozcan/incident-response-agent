@@ -14,6 +14,9 @@ node_modules/
 # Only ignore generated/ephemeral log files outside the dataset tree.
 *.log
 !data/incidents/*/logs.log
+# Stage 21b/21d: the lab captures and recurrence incidents are dataset files too - a fresh clone needs them.
+!data/lab/*/logs.log
+!data/recurrence/incidents/*/logs.log
 
 # Editors / OS
 .vscode/
@@ -32,3 +35,4 @@ htmlcov/
 
 # local caches and Stage 15 report output (pages, outbox, ledger)
 .cache/
+lab/out/

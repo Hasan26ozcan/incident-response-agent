@@ -29,8 +29,10 @@ from incident_agent.llm.schema import flatten_schema
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 CEREBRAS_BASE_URL = "https://api.cerebras.ai/v1"
 MISTRAL_BASE_URL = "https://api.mistral.ai/v1"
-PROVIDER_NAMES = ("groq", "cerebras", "mistral")
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+PROVIDER_NAMES = ("groq", "cerebras", "mistral", "openrouter")
 MISTRAL_DEFAULT_INTERVAL = 1.1  # free tier allows 1 request per second
+OPENROUTER_DEFAULT_INTERVAL = 3.5  # free models are capped at about 20 requests per minute
 
 
 class LLMUnavailable(RuntimeError):
@@ -206,6 +208,10 @@ class OpenAICompatClient:
         usage = {}
         if resp.usage:
             usage = {"prompt_tokens": resp.usage.prompt_tokens, "completion_tokens": resp.usage.completion_tokens}
+            details = getattr(resp.usage, "prompt_tokens_details", None)
+            cached = getattr(details, "cached_tokens", None)
+            if isinstance(cached, int) and not isinstance(cached, bool) and cached > 0:
+                usage["cached_tokens"] = cached  # provider-side prompt cache hit (Groq gpt-oss reports this)
         return LLMResponse(content=msg.content, tool_calls=calls, usage=usage)
 
     def _json_object_retry(self, kwargs: dict[str, Any], schema: type[BaseModel]) -> Any:
@@ -267,6 +273,14 @@ def _load_dotenv(path: Path | None = None) -> None:
                 os.environ.setdefault(key, value)
 
 
+def _interval(var: str, default: float) -> float:
+    raw = os.environ.get(var, str(default))
+    try:
+        return max(0.0, float(raw))
+    except ValueError as exc:
+        raise LLMConfigError(f"{var} must be a number of seconds, got {raw!r}") from exc
+
+
 def _provider_client(name: str, explicit: bool) -> LLMClient | None:
     """Build one provider client from the environment; None when it is not configured.
 
@@ -286,6 +300,9 @@ def _provider_client(name: str, explicit: bool) -> LLMClient | None:
         return OpenAICompatClient(model, key, GROQ_BASE_URL)
     if name == "cerebras":
         return OpenAICompatClient(model, key, CEREBRAS_BASE_URL)
+    if name == "openrouter":
+        pace = _interval("OPENROUTER_MIN_INTERVAL", OPENROUTER_DEFAULT_INTERVAL)
+        return OpenAICompatClient(model, key, OPENROUTER_BASE_URL, min_interval=pace)
     raw = env.get("MISTRAL_MIN_INTERVAL", str(MISTRAL_DEFAULT_INTERVAL))
     try:
         interval = float(raw)
@@ -317,7 +334,8 @@ def build_client(cache_dir: str | None = None) -> LLMClient:
     if not clients:
         searched = ", ".join(str(path) for path in _dotenv_candidates())
         raise LLMUnavailable(
-            "GROQ_API_KEY not found (or CEREBRAS_API_KEY + CEREBRAS_MODEL, or MISTRAL_API_KEY + MISTRAL_MODEL). "
+            "GROQ_API_KEY not found (or CEREBRAS_API_KEY + CEREBRAS_MODEL, MISTRAL_API_KEY + MISTRAL_MODEL, "
+            "or OPENROUTER_API_KEY + OPENROUTER_MODEL). "
             "Add it to .env or set it in the environment. "
             f"Looked for .env in: {searched}. Check that the file is named exactly .env (not .env.txt) "
             "and the key value is not empty."

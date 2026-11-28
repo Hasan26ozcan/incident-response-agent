@@ -87,7 +87,10 @@ class TestService:
 
     def test_dependency_unreachable(self, tmp_path):
         chk = app.Service("checkout-api", f"http://127.0.0.1:{runner.free_port()}", tmp_path)
-        assert chk.handle("/checkout")[0] == 504 and "unreachable" in chk.log_file.read_text()
+        # a closed port is refused at once on Linux ("unreachable"); Windows keeps retrying until the timeout
+        status = chk.handle("/checkout")[0]
+        log = chk.log_file.read_text()
+        assert status == 504 and ("unreachable" in log or "timeout" in log)
 
     def test_unknown_fault_rejected(self, svc):
         with pytest.raises(ValueError):

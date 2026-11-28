@@ -511,3 +511,7 @@ Each stage adds its own section here following this pattern:
   `docs/STAGE17_DURABLE.md`.
 ### Verified
 - Real SIGKILL then resume; mutation check on the durable package. Temporal server tests need a local server.
+
+## [Stage 21i] — OpenRouter provider and campaign — 2026-11-28
+### Added
+- `openrouter` provider (key from `OPENROUTER_API_KEY` only, paced), `openrouter` measurement campaign, `scripts/check_provider.py`, `docs/OPENROUTER_VSCODE.md`.

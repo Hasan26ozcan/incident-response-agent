@@ -1,2 +1,5 @@
 data/incidents/** text eol=lf
 eval/gold/** text eol=lf
+data/lab/** text eol=lf
+data/recurrence/** text eol=lf
+eval/recurrence_gold.json text eol=lf

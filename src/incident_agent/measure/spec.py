@@ -1,5 +1,6 @@
-"""Model specs: ``groq/openai/gpt-oss-120b``, ``mistral/mistral-large-latest``, ``cerebras/<model>``, and
-``cascade:<cheap spec>><strong spec>``. Keys come from the environment only (``<PROVIDER>_API_KEY``)."""
+"""Model specs: ``groq/openai/gpt-oss-120b``, ``mistral/mistral-large-latest``, ``cerebras/<model>``,
+``openrouter/<vendor>/<model>:free``, and ``cascade:<cheap spec>><strong spec>``.
+Keys come from the environment only (``<PROVIDER>_API_KEY``)."""
 
 from __future__ import annotations
 
@@ -10,6 +11,8 @@ from incident_agent.llm.client import (
     CEREBRAS_BASE_URL,
     GROQ_BASE_URL,
     MISTRAL_BASE_URL,
+    OPENROUTER_BASE_URL,
+    OPENROUTER_DEFAULT_INTERVAL,
     LLMClient,
     LLMConfigError,
     OpenAICompatClient,
@@ -19,7 +22,12 @@ from incident_agent.observe.llm import TracedClient
 from incident_agent.observe.pricing import PriceTable
 from incident_agent.observe.trace import Tracer
 
-BASE_URLS = {"groq": GROQ_BASE_URL, "cerebras": CEREBRAS_BASE_URL, "mistral": MISTRAL_BASE_URL}
+BASE_URLS = {
+    "groq": GROQ_BASE_URL,
+    "cerebras": CEREBRAS_BASE_URL,
+    "mistral": MISTRAL_BASE_URL,
+    "openrouter": OPENROUTER_BASE_URL,
+}
 
 
 @dataclass(frozen=True)
@@ -62,6 +70,9 @@ def build_one(spec: ModelSpec) -> LLMClient:
     if spec.provider == "mistral":  # free tier is rate limited: pace the calls
         interval = float(os.environ.get("MISTRAL_MIN_INTERVAL", "3.0"))
         return OpenAICompatClient(spec.model, key, BASE_URLS["mistral"], min_interval=interval)
+    if spec.provider == "openrouter":  # free models: about 20 requests/minute, so pace the calls
+        interval = float(os.environ.get("OPENROUTER_MIN_INTERVAL", str(OPENROUTER_DEFAULT_INTERVAL)))
+        return OpenAICompatClient(spec.model, key, BASE_URLS["openrouter"], min_interval=interval)
     return OpenAICompatClient(spec.model, key, BASE_URLS[spec.provider])
 
 

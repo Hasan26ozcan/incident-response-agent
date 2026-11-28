@@ -90,6 +90,58 @@ class TestSpec:
         assert isinstance(casc, CascadeClient) and casc.model == "openai/gpt-oss-20b"
 
 
+class TestOpenRouter:
+    G31 = "openrouter/google/gemma-4-31b-it:free"
+    G26 = "openrouter/google/gemma-4-26b-a4b-it:free"
+
+    def test_parse_keeps_the_full_model_id(self):
+        spec = sp.parse(self.G31)
+        assert spec.provider == "openrouter" and spec.model == "google/gemma-4-31b-it:free" and str(spec) == self.G31
+
+    def test_cascade_and_key_name(self):
+        assert sp.required_keys(f"cascade:{self.G26}>{self.G31}") == ["OPENROUTER_API_KEY"]
+        assert sp.required_keys(f"cascade:{self.G31}>{G120}") == ["GROQ_API_KEY", "OPENROUTER_API_KEY"]
+
+    def test_build_needs_env_key_and_paces(self, monkeypatch):
+        monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+        with pytest.raises(LLMConfigError, match="OPENROUTER_API_KEY"):
+            sp.build_one(sp.parse(self.G31))
+        monkeypatch.setenv("OPENROUTER_API_KEY", "k")
+        client = sp.build_one(sp.parse(self.G31))
+        assert client.model == "google/gemma-4-31b-it:free" and client.min_interval == 3.5
+        monkeypatch.setenv("OPENROUTER_MIN_INTERVAL", "0")
+        assert sp.build_one(sp.parse(self.G31)).min_interval == 0.0
+
+    def test_free_models_are_unpriced_not_zero(self):
+        from incident_agent.observe.pricing import PriceTable
+
+        assert PriceTable.load().cost("google/gemma-4-31b-it:free", 1000, 100) is None
+
+    def test_campaign_plans_without_a_key(self):
+        p = camp.plan("openrouter", ["lab"])
+        assert [r["config"] for r in p["configs"]] == [
+            "react-gemma-26b",
+            "react-gemma-31b",
+            "react-120b",
+            "react-gemma-cascade",
+        ]
+
+    def test_default_provider_order_ends_with_openrouter_and_is_skipped_when_unset(self, monkeypatch):
+        from incident_agent.llm import client as c
+
+        assert c.PROVIDER_NAMES[-1] == "openrouter"
+        for k in ("OPENROUTER_API_KEY", "OPENROUTER_MODEL"):
+            monkeypatch.delenv(k, raising=False)
+        assert c._provider_client("openrouter", explicit=False) is None
+        with pytest.raises(LLMConfigError, match="OPENROUTER_API_KEY"):
+            c._provider_client("openrouter", explicit=True)
+        monkeypatch.setenv("OPENROUTER_API_KEY", "k")
+        monkeypatch.setenv("OPENROUTER_MODEL", "google/gemma-4-31b-it:free")
+        monkeypatch.setenv("OPENROUTER_MIN_INTERVAL", "oops")
+        with pytest.raises(LLMConfigError, match="OPENROUTER_MIN_INTERVAL"):
+            c._provider_client("openrouter", explicit=True)
+
+
 class TestCampaign:
     def test_sets_never_include_test_split(self):
         dev, lab = camp.set_ids("dev"), camp.set_ids("lab")

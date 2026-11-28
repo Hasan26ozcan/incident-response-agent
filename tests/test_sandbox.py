@@ -838,7 +838,18 @@ def test_docker_argv_has_every_isolation_flag() -> None:
         "--name sbx-1",
     ):
         assert flag in joined, flag
-    assert argv[-7:] == ["img:1", "python", "-I", "-S", "-B", "-c", "print(1)"]
+    assert argv[-10:] == [
+        "img:1",
+        "env",
+        "-i",
+        "PATH=/usr/local/bin:/usr/bin:/bin",
+        "python",
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        "print(1)",
+    ]
     assert "-v" not in argv and "--volume" not in argv and "--privileged" not in argv and "--network host" not in joined
     assert "--tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m" in joined
 

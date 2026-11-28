@@ -266,7 +266,8 @@ def _python_argv(python: str, code: str) -> list[str]:
 
 class ProcessBackend:
     name = "process"
-    guarantees = frozenset({ENV, TIME, OUTPUT})
+    # RLIMIT_AS is applied in the child (POSIX only); Windows has no equivalent here, so it claims no memory limit.
+    guarantees = frozenset({ENV, TIME, OUTPUT} | ({MEMORY} if os.name != "nt" else set()))
 
     def available(self) -> tuple[bool, str]:
         return True, "always available (weak isolation: no network or file-system isolation)"
@@ -352,7 +353,7 @@ def namespace_script(binds: list[str], setpriv: str, python: str, lim: Limits, l
 
 class NamespaceBackend:
     name = "namespace"
-    guarantees = frozenset({ENV, TIME, OUTPUT, NETWORK, FILESYSTEM, PROCESSES, CAPS})
+    guarantees = frozenset({ENV, TIME, OUTPUT, NETWORK, FILESYSTEM, PROCESSES, CAPS, MEMORY})  # RLIMIT_AS in the child
 
     def __init__(self) -> None:
         self._probe: tuple[bool, str] | None = None
