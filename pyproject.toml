@@ -73,5 +73,11 @@ ignore_missing_imports = true
 strict = true
 warn_unused_ignores = true
 
+# temporalio is an optional dependency that CI does not install: its decorators are then untyped (Any).
+[[tool.mypy.overrides]]
+module = "incident_agent.durable.temporal"
+disallow_untyped_decorators = false
+warn_return_any = false
+
 [tool.bandit]
 exclude = [".venv", "__pycache__", ".pytest_cache"]

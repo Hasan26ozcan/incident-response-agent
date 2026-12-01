@@ -84,7 +84,6 @@ jobs:
       - name: Trivy scan on sandbox image
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          trivy-version: 'v0.59'
           image-ref: 'incident-agent-sandbox:ci'
           exit-code: '1'
           severity: 'HIGH,CRITICAL'

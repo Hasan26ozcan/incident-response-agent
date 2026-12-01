@@ -233,7 +233,7 @@ class RunLock:
             try:
                 import fcntl
 
-                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)  # type: ignore[attr-defined]
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)  # type: ignore[attr-defined,unused-ignore]
             except OSError:
                 os.close(fd)
                 raise LockError("another worker is running this workflow") from None

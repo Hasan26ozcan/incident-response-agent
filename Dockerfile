@@ -28,4 +28,8 @@ RUN ruff check . && \
     bandit -c bandit.yml -r src && \
     pytest tests/ -v
 
+# Do not run the checks as root (Trivy DS-0002)
+RUN useradd --create-home --uid 1000 app && chown -R app:app /app
+USER app
+
 CMD ["python", "-m", "pytest", "tests/", "-v"]

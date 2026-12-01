@@ -1,6 +1,12 @@
 FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 INCIDENT_SERVICE_DIR=/state
 WORKDIR /app
+# Same base-image hardening as docker/sandbox/Dockerfile: patched zlib1g/libzstd1; setuptools/wheel carry vendored CVEs.
+# hadolint ignore=DL3008
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade zlib1g libzstd1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip uninstall -y setuptools wheel
 COPY pyproject.toml README.md ./
 COPY src ./src
 COPY data ./data

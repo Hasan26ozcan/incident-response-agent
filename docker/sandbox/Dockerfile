@@ -18,11 +18,15 @@ FROM python:3.11-slim
 RUN groupadd --gid 1000 sandbox \
     && useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash sandbox
 
-# Security fix level of the base image: pick up Debian's patched zlib1g (Trivy flagged the version that ships in the
-# python:3.11-slim layer). This only upgrades an already-installed package; it adds nothing to the image.
+# Security fix level of the base image: pick up Debian's patched zlib1g and libzstd1 (Trivy flagged the versions that ship
+# in the python:3.11-slim layer). --only-upgrade changes already-installed packages and adds nothing, so a version pin
+# (DL3008) would only go stale. setuptools and wheel are not needed to run commands and carry vendored copies of
+# jaraco.context and wheel with open CVEs, so they are removed.
+# hadolint ignore=DL3008
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade zlib1g \
-    && rm -rf /var/lib/apt/lists/*
+    && apt-get install -y --no-install-recommends --only-upgrade zlib1g libzstd1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip uninstall -y setuptools wheel
 
 WORKDIR /home/sandbox
 

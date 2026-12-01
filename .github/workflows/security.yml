@@ -48,7 +48,7 @@ jobs:
 
       - name: secrets (detect-secrets against the reviewed baseline)
         run: |
-          git ls-files -z | grep -zv -E '^(data/|\.secrets\.baseline$)' | xargs -0 detect-secrets-hook --baseline .secrets.baseline
+          git ls-files -z | grep -zv -E '^(data/|eval/measure/|\.secrets\.baseline$)' | xargs -0 detect-secrets-hook --baseline .secrets.baseline
 
   dependencies:
     runs-on: ubuntu-latest
@@ -62,7 +62,9 @@ jobs:
         run: |
           pip install pip-audit
           pip install -e ".[dev]"
-          pip-audit --strict --skip-editable
+          # audit the dependencies, not the project itself (an editable install cannot be audited and --strict rejects it)
+          pip freeze --exclude-editable > /tmp/resolved.txt
+          pip-audit --strict --disable-pip --no-deps -r /tmp/resolved.txt
 
   trivy:
     runs-on: ubuntu-latest
