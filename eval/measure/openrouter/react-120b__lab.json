@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "config": "react-120b",
+    "agent": "llm_react",
+    "model": "groq/openai/gpt-oss-120b",
+    "set": "lab",
+    "incidents": [
+      "LAB-001",
+      "LAB-002",
+      "LAB-003",
+      "LAB-004",
+      "LAB-005"
+    ],
+    "created_at": "2026-12-01T11:23:08+00:00",
+    "temperature": 0.0,
+    "cache": "off",
+    "complete": true
+  },
+  "summary": {
+    "n": 5,
+    "root_cause_f1": 0.409,
+    "evidence_recall": 0.333,
+    "risk_accuracy": 0.6,
+    "false_alarm_accuracy": 1.0,
+    "answered_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "gold_false_alarms": 1,
+    "debate_revised": 0,
+    "debate_rejected": 0,
+    "tot_switched": 0,
+    "tot_rejected": 0,
+    "crashed": 0,
+    "degraded": 0,
+    "llm_calls": 41,
+    "prompt_tokens": 46640,
+    "completion_tokens": 15084
+  },
+  "incidents": [
+    {
+      "incident_id": "LAB-001",
+      "category": "cpu_exhaustion",
+      "difficulty": "lab",
+      "root_cause_f1": 0.552,
+      "evidence_recall": 0.333,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 10551,
+        "completion_tokens": 3771
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "LAB-002",
+      "category": "memory_leak",
+      "difficulty": "lab",
+      "root_cause_f1": 0.385,
+      "evidence_recall": 0.333,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 10581,
+        "completion_tokens": 3515
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "LAB-003",
+      "category": "cascading_failure",
+      "difficulty": "lab",
+      "root_cause_f1": 0.385,
+      "evidence_recall": 0.667,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 9190,
+        "completion_tokens": 2093
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "LAB-004",
+      "category": "bad_deploy",
+      "difficulty": "lab",
+      "root_cause_f1": 0.429,
+      "evidence_recall": 0.333,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 8934,
+        "completion_tokens": 2629
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "LAB-005",
+      "category": "false_alarm_loadtest",
+      "difficulty": "lab",
+      "root_cause_f1": 0.294,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 7,
+        "prompt_tokens": 7384,
+        "completion_tokens": 3076
+      },
+      "degraded": "",
+      "gold_false_alarm": true,
+      "claimed_false_alarm": true,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    }
+  ],
+  "measure": {
+    "LAB-001": {
+      "calls": 9,
+      "cost_usd": 0.00384525,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 9,
+          "prompt_tokens": 10551,
+          "completion_tokens": 3771,
+          "cached_tokens": 0,
+          "cost_usd": 0.0038452499999999997,
+          "priced": true
+        }
+      },
+      "latency_s": 48.534,
+      "wall_s": 48.66
+    },
+    "LAB-002": {
+      "calls": 9,
+      "cost_usd": 0.00354255,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 9,
+          "prompt_tokens": 10581,
+          "completion_tokens": 3515,
+          "cached_tokens": 2048,
+          "cost_usd": 0.00354255,
+          "priced": true
+        }
+      },
+      "latency_s": 88.281,
+      "wall_s": 88.362
+    },
+    "LAB-003": {
+      "calls": 8,
+      "cost_usd": 0.0024039,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 8,
+          "prompt_tokens": 9190,
+          "completion_tokens": 2093,
+          "cached_tokens": 3072,
+          "cost_usd": 0.0024039,
+          "priced": true
+        }
+      },
+      "latency_s": 65.98,
+      "wall_s": 66.069
+    },
+    "LAB-004": {
+      "calls": 8,
+      "cost_usd": 0.0028023,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 8,
+          "prompt_tokens": 8934,
+          "completion_tokens": 2629,
+          "cached_tokens": 1536,
+          "cost_usd": 0.0028022999999999998,
+          "priced": true
+        }
+      },
+      "latency_s": 94.973,
+      "wall_s": 95.115
+    },
+    "LAB-005": {
+      "calls": 7,
+      "cost_usd": 0.0028188,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 7,
+          "prompt_tokens": 7384,
+          "completion_tokens": 3076,
+          "cached_tokens": 1792,
+          "cost_usd": 0.0028187999999999998,
+          "priced": true
+        }
+      },
+      "latency_s": 69.846,
+      "wall_s": 69.926
+    }
+  }
+}
