@@ -1,6 +1,13 @@
-# Roadmap — 23 Stages, 8 Phases
+# Roadmap — 23 Stages, 8 Phases (plus the 21b–21i release block)
 
-> Status lines are honest: "done" only for stages that need no measurement; AI stages count as done only once measured on the gold set (`docs/RESULTS.md`).
+> Status lines are honest. "Implemented" means code plus tests, not "proven better". An AI stage counts as *measured*
+> only once it has a row in `docs/RESULTS.md` or `docs/MEASUREMENTS.md`. The summary table lives in the
+> [README](./README.md#project-status); this file carries the reasoning per stage. Both are updated together.
+>
+> **Where the project stands (2026-12-02):** Stages 0-21 and the realistic shadow-mode release (21b-21i) are implemented
+> and verified (about 2,550 tests, 10-step whole-system acceptance, 33-attack security suite with 0 vulnerable, CI green).
+> Real-model quality is measured on one model and five incidents so far. Stage 22 (documentation, diagrams, demo,
+> release) is in progress.
 
 Each stage exists to prove exactly one thing. Phases group stages so the
 big picture stays visible.
@@ -122,36 +129,71 @@ Risky commands run in an isolated environment with an allow-list.
 **Stage 17 — Temporal Workflow**
 Long-running incident workflow that resumes from interruption.
 *Output:* post-interruption resume demo.
-*Status:* implemented (see `docs/STAGE17_DURABLE.md`).
+*Status:* implemented (see `docs/STAGE17_DURABLE.md`): an event-sourced engine (journal, run lock, signals, at-most-once
+execute) plus an optional Temporal adapter. Crash and resume are tested; the adapter has **not** been run against a real
+Temporal server (`docs/REAL_WORLD_RUNBOOK.md` step 4).
 
 
 **Stage 18 — Human-in-the-Loop & Escalation**
 Approval gate for risky actions; escalation on timeout.
 *Output:* test scenario covering pending approval and timeout escalation.
-*Status:* implemented (see `docs/STAGE18_HITL.md`).
+*Status:* implemented (see `docs/STAGE18_HITL.md`); approvals are HMAC-sealed (Stage 21e), the kill-switch is in Stage 20.
 
 ## Phase G — Evaluation, Safety, Observability (Stage 19–21)
 
 **Stage 19 — Agentic Eval Harness**
 Task completion, efficiency, and safety metrics; regression test suite.
 *Output:* eval suite running automatically in CI.
+*Status:* implemented (see `docs/STAGE19_AGENTIC_EVAL.md`); `python -m incident_agent.agenteval run` gates against
+`eval/agentic/baseline.json` in `.github/workflows/eval.yml`, green.
 
 **Stage 20 — Adversarial Testing & Security**
 Prompt injection / jailbreak scenarios (deception attempts hidden inside
 logs), kill-switch mechanism.
 *Output:* security test report.
+*Status:* implemented (see `docs/STAGE20_SECURITY.md`, `docs/SECURITY_REPORT.md`): 33 attacks, 31 blocked, 1 exposed
+(INJ-04), 1 evaded (INJ-07), 0 vulnerable. Hardening became default-on in Stage 21e.
 
 **Stage 21 — Observability & Cost**
 LangSmith/Arize tracing + W&B experiment tracking (distinction: trace =
 runtime observability, W&B = experiment/model comparison). Cascade
 routing, prompt caching, sliding-window context management.
 *Output:* dashboard + cost/latency report.
+*Status:* implemented (see `docs/STAGE21_OBSERVABILITY.md`); spans, redaction, a verified price table (unpriced models are
+"unknown", never zero), cascade routing, sliding-window context. LangSmith/Arize are not used; W&B logging is offline by
+default and optional.
+
+## Phase G2 — Realistic shadow-mode release (Stage 21b–21i)
+
+The first 21 stages proved the mechanics on synthetic text. These stages close the gap to a system that can be run,
+measured and attacked for real, still in shadow mode (it advises; a human approves anything that mutates).
+
+| Stage | What | Output | Status |
+|---|---|---|---|
+| 21b | Fault lab: real processes, Docker Compose, captured incidents LAB-001..005 | live data instead of text | done (`docs/STAGE21B_FAULT_LAB.md`) |
+| 21c | End-to-end pipeline, shadow and assist modes | one command from incident to report | done (`docs/STAGE21C_PIPELINE.md`) |
+| 21d | Real-model measurement tooling | campaigns, bootstrap CIs, paired W/T/L, honest cascade saving | done (`docs/STAGE21D_MEASUREMENT.md`) |
+| 21e | Security closure | hardening default-on, HMAC-chained approval requests | done (`docs/STAGE21E_SECURITY_CLOSURE.md`) |
+| 21f | Service layer | HTTP API, scoped tokens, dashboard, Slack, Docker | done (`docs/STAGE21F_SERVICE.md`) |
+| 21g | Whole-system acceptance | `python -m incident_agent.acceptance`, 10 steps, offline | done (`docs/STAGE21G_ACCEPTANCE.md`) |
+| 21h | Security and quality audit | mypy strict x3 platforms, bandit, semgrep, Trivy, hadolint, Sonar config | done (`docs/STAGE21H_AUDIT.md`) |
+| 21i | OpenRouter provider and campaign | free Gemma models in the measurement tooling | done; Gemma runs blocked by the shared free quota |
+
+**First real measurement (2026-12-01):** Groq `gpt-oss-120b`, five lab incidents: F1 0.409, risk-class accuracy 0.60,
+$0.003 per incident. The rule-based baseline scores 0/5 on the same captures. Everything else in the measured columns
+of the README is still pending.
 
 ## Phase H — Packaging (Stage 22)
 
 **Stage 22 — Documentation, Demo, Release**
 README, architecture diagram, recorded live demo, LinkedIn material.
 *Output:* portfolio-ready repo.
+*Status:* in progress, done in small coordinated steps:
+
+1. README and ROADMAP rewritten to match reality (this step).
+2. Architecture diagrams: overview, pipeline sequence, security layers, eval gate (slots are marked in the README).
+3. One-command demo script and recorded demo.
+4. Fill the measured columns from more real runs (more models, the dev set), then the release notes and the `v1.0.0` tag.
 
 ---
 
@@ -165,7 +207,8 @@ Recommended sequencing:
   memory, debate, Tree-of-Thought).
 - **Phases E–F (Stage 13–18): simulated systems, real mechanics** (mocked
   logs, but a genuinely working Temporal/MCP flow).
-- **Phases G–H (Stage 19–22): finish with at least one full end-to-end run.**
+- **Phases G–H (Stage 19–22): finish with at least one full end-to-end run.** Done: Stage 21c-21g run the whole chain,
+  offline and on real processes, and Stage 21d measured a real model once.
 
 Following this order means there's always something demonstrable at every
 stage — if the project gets cut short, its portfolio value doesn't
