@@ -47,6 +47,10 @@ jobs:
           test ! -s /tmp/cc.txt
 
       - name: secrets (detect-secrets against the reviewed baseline)
+        env:
+          # Read every source file as UTF-8 whatever the runner's locale is. Under an ASCII locale the hook cannot decode
+          # files with non-ASCII text, silently drops their baseline entries and reports "baseline updated".
+          PYTHONUTF8: "1"
         run: |
           git ls-files -z | grep -zv -E '^(data/|eval/measure/|\.secrets\.baseline$)' | xargs -0 detect-secrets-hook --baseline .secrets.baseline
 
