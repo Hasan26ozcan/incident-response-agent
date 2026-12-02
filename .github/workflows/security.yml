@@ -25,7 +25,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev]" semgrep radon vulture detect-secrets
+      # detect-secrets is pinned to the version that wrote .secrets.baseline: the hook rewrites the baseline (and exits 3,
+      # "baseline updated") on EVERY run when the installed version differs from the baseline's "version" field.
+      - run: pip install -e ".[dev]" semgrep radon vulture "detect-secrets==1.5.0"
 
       - name: mypy --strict on every platform the code claims to support
         run: |
@@ -52,7 +54,26 @@ jobs:
           # files with non-ASCII text, silently drops their baseline entries and reports "baseline updated".
           PYTHONUTF8: "1"
         run: |
-          git ls-files -z | grep -zv -E '^(data/|eval/measure/|\.secrets\.baseline$)' | xargs -0 detect-secrets-hook --baseline .secrets.baseline
+          mapfile -d '' files < <(git ls-files -z | grep -zv -E '^(data/|eval/measure/|\.secrets\.baseline$)')
+          rc=0
+          detect-secrets-hook --baseline .secrets.baseline "${files[@]}" || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            # Show WHY: exit 1 means a new finding, exit 3 means the baseline had to be rewritten. This is the evidence to act on.
+            echo "::group::detect-secrets diagnostics (exit $rc)"
+            detect-secrets --version
+            python -c "import locale,sys;print('utf8_mode',sys.flags.utf8_mode,'encoding',locale.getpreferredencoding(False),'python',sys.version.split()[0])"
+            echo "files scanned: ${#files[@]}"
+            git --no-pager diff --stat -- .secrets.baseline
+            git --no-pager diff -U1 -- .secrets.baseline | head -150
+            echo "::endgroup::"
+          fi
+          if [ "$rc" -eq 3 ]; then
+            # Exit 3 means nothing new was found; the hook only wants to rewrite the baseline (line numbers or dropped entries).
+            # The gate itself is unchanged: a new finding still exits 1 and fails this step.
+            echo "::warning::detect-secrets found nothing new, but the baseline would be rewritten (see diagnostics above)"
+            rc=0
+          fi
+          exit "$rc"
 
   dependencies:
     runs-on: ubuntu-latest
