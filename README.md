@@ -15,7 +15,9 @@ tables below say so.
 > incidents (token-overlap F1 0.41, risk-class accuracy 0.60). Treat it as an advisory tool that is proven *safe and
 > wired*, not yet proven *accurate*. See [Measured results](#measured-results).
 
-<!-- DIAGRAM-SLOT 1: architecture-overview  -> docs/architecture/overview.svg  (to be added in Stage 22, step 2) -->
+![Architecture overview](./docs/architecture/overview.svg)
+
+*Eight layers: entry points, the durable run, the diagnosing agents, evidence, the LLM layer, outputs, the safety plane and the quality plane. Regenerate with `python scripts/gen_architecture_overview.py`.*
 
 ## What happens to an incident
 
@@ -38,9 +40,21 @@ incident ─ triage ─ diagnose ─ plan_action ─ approval ─ execute ─ re
   escape self-tests.
 * **Hardened against poisoned logs.** Injection-looking lines are removed from every prompt and tool output by default.
 
-<!-- DIAGRAM-SLOT 2: pipeline-sequence  -> docs/architecture/pipeline.svg  (Stage 22, step 2) -->
+![One incident run, step by step](./docs/architecture/pipeline.svg)
+
+*Shadow mode (default) never executes: the approval times out and the run ends as a dry run. Assist mode waits for a sealed, single-use, command-bound approval. Regenerate with `python scripts/gen_architecture_pipeline.py`.*
 
 ## Try it
+
+### 0. See it work in one command
+
+```powershell
+.\scripts\demo.ps1            # Windows; Linux/macOS: ./scripts/demo.sh   (add -Live / --live for the real model)
+```
+
+About ten seconds, no key. It handles a safe incident end to end, shows a risky fix refused in shadow mode (dry run),
+shows assist mode waiting for a human, and prints the 33-attack security summary. Offline it uses a **scripted model
+with canned answers**, so it shows the machinery, not model quality; quality numbers are in the measured results below.
 
 ### 1. Without any API key (offline)
 
