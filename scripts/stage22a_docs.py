@@ -6,11 +6,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ROWS = [
     ("24", "| 24 | 2026-11-22 | Stage 21d real-model measurement tooling | stage21d-patch.zip | 27 measure tests |\n"),
-    ("25", "| 25 | 2026-11-23 | Stage 21e security closure (hardening default-on, sealed request chain) | stage21e-patch.zip | security 0 vulnerable |\n"),
-    ("26", "| 26 | 2026-11-23 | Stage 21f service layer (HTTP API, tokens, dashboard) | stage21f-patch.zip | service tests |\n"),
+    (
+        "25",
+        "| 25 | 2026-11-23 | Stage 21e security closure (hardening default-on, sealed request chain) | stage21e-patch.zip | security 0 vulnerable |\n",
+    ),
+    (
+        "26",
+        "| 26 | 2026-11-23 | Stage 21f service layer (HTTP API, tokens, dashboard) | stage21f-patch.zip | service tests |\n",
+    ),
     ("27", "| 27 | 2026-11-23 | Stage 21g whole-system acceptance | stage21g-patch.zip | acceptance PASS |\n"),
-    ("28", "| 28 | 2026-11-25 | Stage 21h security and quality audit | stage21h-patch.zip | mypy strict x3, bandit 0 |\n"),
-    ("32", "| 32 | 2026-12-02 | Stage 22 step 1: README and ROADMAP rewritten to match reality | stage22a-patch.zip | links and commands checked |\n"),
+    (
+        "28",
+        "| 28 | 2026-11-25 | Stage 21h security and quality audit | stage21h-patch.zip | mypy strict x3, bandit 0 |\n",
+    ),
+    (
+        "32",
+        "| 32 | 2026-12-02 | Stage 22 step 1: README and ROADMAP rewritten to match reality | stage22a-patch.zip | links and commands checked |\n",
+    ),
 ]
 ENTRY = """
 ## [Stage 22a] — README and ROADMAP rewritten — 2026-12-02
