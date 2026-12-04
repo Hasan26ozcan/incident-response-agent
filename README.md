@@ -9,11 +9,12 @@ It is built eval-first as a 23-stage portfolio project, on **free-tier APIs only
 Every claim in this repository is meant to be backed by a measured number, and where nothing was measured the
 tables below say so.
 
-> **Honest summary (2026-12-02).** The engineering is complete and verified end to end: ~2,550 tests, a 10-step
+> **Honest summary (2026-12-04).** The engineering is complete and verified end to end: ~2,550 tests, a 10-step
 > whole-system acceptance run (offline, scripted model), a 33-attack security suite with 0 open vulnerabilities, strict typing on three
-> platforms, and a green CI. The **diagnostic quality is only just measured**: one real model on five real fault-lab
-> incidents (token-overlap F1 0.41, risk-class accuracy 0.60). Treat it as an advisory tool that is proven *safe and
-> wired*, not yet proven *accurate*. See [Measured results](#measured-results).
+> platforms, and a green CI. The **diagnostic quality is measured but modest**: the single ReAct agent on a real model
+> scores token-overlap F1 0.31 on the 14-incident dev set and 0.35 on the 5 real fault-lab incidents (risk-class accuracy
+> 0.71 and 0.60). The multi-agent designs could not be measured because the free provider quota ran out. Treat it as an
+> advisory tool that is proven *safe and wired*, with *moderate, small-sample accuracy*. See [Measured results](#measured-results).
 
 ![Architecture overview](./docs/architecture/overview.svg)
 
@@ -102,20 +103,32 @@ Docker Compose, real-model measurement, Slack delivery, a Temporal server and TL
 All numbers come from real runs, in [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS.md) (written by
 `python -m incident_agent.measure report`). Quality is a crude token-overlap F1 against the gold root cause.
 
-**Real model on the fault lab** (5 incidents captured from real processes, `llm_react`, 2026-12-01):
+**Single ReAct agent, Groq `gpt-oss-120b`** (all rows: no crashed, no degraded incidents; campaign of 2026-12-04):
 
-| Config | n | F1 [95% CI] | Evidence recall | Risk-class acc | False-alarm acc | $/incident | Latency (mean / max) |
+| Set | n | F1 [95% CI] | Evidence recall | Risk-class acc | False-alarm acc | $/incident | Latency (mean / max) |
 |---|---:|---|---:|---:|---:|---:|---|
-| Groq `gpt-oss-120b` | 5 | 0.409 [0.34, 0.48] | 0.333 | 0.600 | 1.000 | $0.0031 | 74 s / 95 s |
+| dev (synthetic, 14) | 14 | 0.310 [0.26, 0.36] | 0.321 | 0.714 | 0.857 | $0.0029 | 48 s / 98 s |
+| lab (real processes, 5) | 5 | 0.346 [0.25, 0.44] | 0.266 | 0.600 | 1.000 | $0.0029 | 42 s / 49 s |
+
+**Other configurations** (F1 over the *valid* incidents only; a valid incident is one that neither crashed nor fell back to a degraded answer):
+
+| Config | Set | Valid / n | F1 |
+|---|---|---:|---:|
+| `gpt-oss-20b` alone | dev | 9 / 14 | 0.228 |
+| cascade 20b → 120b | dev | 13 / 14 | 0.261 |
+| `gpt-oss-20b` alone | lab | 4 / 5 | 0.381 |
+| cascade 20b → 120b | lab | 3 / 5 | 0.421 (3 incidents, not comparable) |
+| orchestrator + workers | dev / lab | 2 / 14 and 0 / 5 | **not measured** (HTTP 429 on every worker) |
+| hierarchical swarm | dev / lab | 0 / 14 and 0 / 5 | **not measured** (HTTP 429 on every worker) |
 
 What this does and does not say:
 
-* The rule-based baseline scores **0/5** on the same live captures, so a real model clearly adds value.
-* **Risk-class accuracy 0.60** (2 of 5 wrong) is the number to improve first: it decides when a human must be asked.
-* n = 5. Differences of a few points are noise; the interval is a bootstrap over five incidents.
-* **Not measured yet:** the Gemma 4 31B / 26B free models (the shared upstream quota returned HTTP 429), the
-  orchestrator, swarm, debate and tree-of-thought agents with a real model (their rows in
-  [`docs/RESULTS.md`](./docs/RESULTS.md) are still empty), and the sealed test split.
+* The rule-based baseline scores **0/5** on the live lab captures, so a real model clearly adds value.
+* The cascade did **not** beat the single 120b agent on quality on the dev set (0.261 vs 0.310, intervals overlap), so no quality gain is shown for it. Its cost saving is in `docs/MEASUREMENTS.md`.
+* **Orchestrator and swarm: no result.** Both were run twice (the second time with sequential workers); the free Groq quota answered 429 to nearly every call, and the system correctly recorded those answers as *degraded*, not as scores. The multi-agent designs are implemented and tested, but whether they beat one agent is **unknown**.
+* **Risk-class accuracy 0.60 on the real lab** is the number to improve first: it decides when a human must be asked.
+* n = 14 and n = 5. Repeating the lab run gave F1 0.409 once and 0.346 once with the same agent, so differences of a few points are noise.
+* **Not measured:** the Gemma 4 free models (shared upstream quota, HTTP 429), debate and tree-of-thought with a real model, and the sealed test split (never opened).
 * Retrieval (Stages 10–11) and episodic memory (Stage 12) have dev-set numbers in `docs/RESULTS.md` with a hashing
   embedder; a real embedder run is pending.
 
@@ -144,11 +157,11 @@ better"; the *Measured* column says what has been run on real data. The roadmap 
 | 0 | Spec and architecture (OpenSpec) | done | n/a |
 | 1 | Synthetic dataset, gold set, rubric (28 incidents) | done | n/a |
 | 2 | Repo skeleton, CI | done | n/a |
-| 3 | Single-agent ReAct (tool calling, grounding) | implemented | lab: see above; dev table empty |
+| 3 | Single-agent ReAct (tool calling, grounding) | implemented | dev F1 0.31 (n=14), lab F1 0.35 (n=5) |
 | 4 | Structured output (schema-validated, repair loop) | implemented | behavioural tests |
 | 5 | Dynamic planning and error recovery | implemented | behavioural tests |
-| 6 | Orchestrator-workers | implemented | pending ablation |
-| 7 | Hierarchical swarm (commander, escalation policy) | implemented | pending ablation |
+| 6 | Orchestrator-workers | implemented | attempted; blocked by provider quota (429), no valid result |
+| 7 | Hierarchical swarm (commander, escalation policy) | implemented | attempted; blocked by provider quota (429), no valid result |
 | 8 | Debate (defender vs forensic examiner, arbiter) | implemented | pending ablation |
 | 9 | Tree-of-Thought + Plan-and-Solve | implemented | pending ablation |
 | 10 | Hybrid retrieval (BM25 + dense + RRF, 66-document KB) | implemented | dev baseline, hashing embedder |
@@ -171,7 +184,7 @@ better"; the *Measured* column says what has been run on real data. The roadmap 
 | 21g | Whole-system acceptance (10 steps, offline) | done | `ACCEPTANCE PASS` |
 | 21h | Security and quality audit (mypy strict, bandit, semgrep, Trivy, hadolint, Sonar config) | done | CI green |
 | 21i | OpenRouter provider and campaign | done | Gemma quota-blocked |
-| 22 | Documentation, architecture diagrams, demo, release | **in progress** | n/a |
+| 22 | Documentation, architecture diagrams, demo, release | **release candidate** | n/a |
 
 ## Layout
 

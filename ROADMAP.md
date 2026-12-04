@@ -4,10 +4,10 @@
 > only once it has a row in `docs/RESULTS.md` or `docs/MEASUREMENTS.md`. The summary table lives in the
 > [README](./README.md#project-status); this file carries the reasoning per stage. Both are updated together.
 >
-> **Where the project stands (2026-12-02):** Stages 0-21 and the realistic shadow-mode release (21b-21i) are implemented
+> **Where the project stands (2026-12-04):** Stages 0-21 and the realistic shadow-mode release (21b-21i) are implemented
 > and verified (about 2,550 tests, 10-step whole-system acceptance, 33-attack security suite with 0 vulnerable, CI green).
-> Real-model quality is measured on one model and five incidents so far. Stage 22 (documentation, diagrams, demo,
-> release) is in progress.
+> Real-model quality: single ReAct agent F1 0.31 (dev, n=14) and 0.35 (lab, n=5); orchestrator and swarm could not be
+> measured (free-tier quota). Stage 22 is at release-candidate state.
 
 Each stage exists to prove exactly one thing. Phases group stages so the
 big picture stays visible.
@@ -193,7 +193,9 @@ README, architecture diagram, recorded live demo, LinkedIn material.
 1. README and ROADMAP rewritten to match reality (this step).
 2. Architecture diagrams: overview, pipeline sequence, security layers, eval gate (slots are marked in the README).
 3. One-command demo script and recorded demo.
-4. Fill the measured columns from more real runs (more models, the dev set), then the release notes and the `v1.0.0` tag.
+4. Real runs on the dev set and the lab (single agent, cascade; orchestrator and swarm blocked by the free quota, reported as such), then the release notes and the `v1.0.0` tag. **Done** except the tag.
+
+Open after v1.0: re-run orchestrator, swarm, debate and tree-of-thought when a provider quota allows (`INCIDENT_SEQUENTIAL=1`, `--resume`), and open the sealed test split once.
 
 ---
 
