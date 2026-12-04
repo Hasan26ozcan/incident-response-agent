@@ -38,7 +38,20 @@ jobs:
         run: mypy
 
       - name: Unit tests (pytest, with coverage)
-        run: pytest --cov=incident_agent --cov-report=term-missing
+        # Fails below the floor so coverage cannot slide unnoticed. Raise the floor when coverage rises.
+        run: pytest --cov=incident_agent --cov-report=term-missing --cov-report=json --cov-report=html --cov-fail-under=95
+
+      - name: Coverage summary (shown on the run page)
+        if: always() && hashFiles('coverage.json') != ''
+        run: python scripts/coverage_summary.py coverage.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload HTML coverage report
+        if: always() && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-html
+          path: htmlcov/
+          retention-days: 30
 
       - name: Regenerate dataset and check it matches committed output
         # Confirms the dataset generator is still deterministic and that

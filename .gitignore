@@ -36,3 +36,4 @@ htmlcov/
 # local caches and Stage 15 report output (pages, outbox, ledger)
 .cache/
 lab/out/
+coverage.json
