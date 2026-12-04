@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "config": "react-20b",
+    "agent": "llm_react",
+    "model": "groq/openai/gpt-oss-20b",
+    "set": "lab",
+    "incidents": [
+      "LAB-001",
+      "LAB-002",
+      "LAB-003",
+      "LAB-004",
+      "LAB-005"
+    ],
+    "created_at": "2026-12-04T09:27:19+00:00",
+    "temperature": 0.0,
+    "cache": "off",
+    "complete": true
+  },
+  "summary": {
+    "n": 5,
+    "root_cause_f1": 0.305,
+    "evidence_recall": 0.2,
+    "risk_accuracy": 0.6,
+    "false_alarm_accuracy": 1.0,
+    "answered_rate": 0.8,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "gold_false_alarms": 1,
+    "debate_revised": 0,
+    "debate_rejected": 0,
+    "tot_switched": 0,
+    "tot_rejected": 0,
+    "crashed": 0,
+    "degraded": 1,
+    "llm_calls": 38,
+    "prompt_tokens": 42090,
+    "completion_tokens": 12695
+  },
+  "incidents": [
+    {
+      "incident_id": "LAB-001",
+      "category": "cpu_exhaustion",
+      "difficulty": "lab",
+      "root_cause_f1": 0.615,
+      "evidence_recall": 0.333,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 10644,
+        "completion_tokens": 2479
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "LAB-002",
+      "category": "memory_leak",
+      "difficulty": "lab",
+      "root_cause_f1": 0.429,
+      "evidence_recall": 0.333,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 11047,
+        "completion_tokens": 2886
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "LAB-003",
+      "category": "cascading_failure",
+      "difficulty": "lab",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 548,
+        "completion_tokens": 849
+      },
+      "degraded": "investigation interrupted: openai/gpt-oss-20b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 200000, Requested 1150. Please try again in 8m16.8s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}; final diagnosis failed (LLMUnavailable): openai/gpt-oss-20b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per d",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "LAB-004",
+      "category": "bad_deploy",
+      "difficulty": "lab",
+      "root_cause_f1": 0.37,
+      "evidence_recall": 0.333,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 11807,
+        "completion_tokens": 2400
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "LAB-005",
+      "category": "false_alarm_loadtest",
+      "difficulty": "lab",
+      "root_cause_f1": 0.111,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 8044,
+        "completion_tokens": 4081
+      },
+      "degraded": "",
+      "gold_false_alarm": true,
+      "claimed_false_alarm": true,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    }
+  ],
+  "measure": {
+    "LAB-001": {
+      "calls": 9,
+      "cost_usd": 0.0014076,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 9,
+          "prompt_tokens": 10644,
+          "completion_tokens": 2479,
+          "cached_tokens": 3584,
+          "cost_usd": 0.0014076,
+          "priced": true
+        }
+      },
+      "latency_s": 30.277,
+      "wall_s": 30.381
+    },
+    "LAB-002": {
+      "calls": 10,
+      "cost_usd": 0.00159832,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 10,
+          "prompt_tokens": 11047,
+          "completion_tokens": 2886,
+          "cached_tokens": 2560,
+          "cost_usd": 0.0015983249999999998,
+          "priced": true
+        }
+      },
+      "latency_s": 62.09,
+      "wall_s": 62.129
+    },
+    "LAB-003": {
+      "calls": 1,
+      "cost_usd": 0.0002958,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "prompt_tokens": 548,
+          "completion_tokens": 849,
+          "cached_tokens": 0,
+          "cost_usd": 0.00029580000000000003,
+          "priced": true
+        }
+      },
+      "latency_s": 23.699,
+      "wall_s": 23.887
+    },
+    "LAB-004": {
+      "calls": 10,
+      "cost_usd": 0.00151913,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 10,
+          "prompt_tokens": 11807,
+          "completion_tokens": 2400,
+          "cached_tokens": 2304,
+          "cost_usd": 0.001519125,
+          "priced": true
+        }
+      },
+      "latency_s": 79.747,
+      "wall_s": 79.837
+    },
+    "LAB-005": {
+      "calls": 8,
+      "cost_usd": 0.0016836,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 8,
+          "prompt_tokens": 8044,
+          "completion_tokens": 4081,
+          "cached_tokens": 3840,
+          "cost_usd": 0.0016836,
+          "priced": true
+        }
+      },
+      "latency_s": 43.506,
+      "wall_s": 43.554
+    }
+  }
+}

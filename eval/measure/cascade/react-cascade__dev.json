@@ -1,0 +1,624 @@
+{
+  "meta": {
+    "config": "react-cascade",
+    "agent": "llm_react",
+    "model": "cascade:groq/openai/gpt-oss-20b>groq/openai/gpt-oss-120b",
+    "set": "dev",
+    "incidents": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-005",
+      "INC-007",
+      "INC-008",
+      "INC-010",
+      "INC-012",
+      "INC-015",
+      "INC-019",
+      "INC-021",
+      "INC-022",
+      "INC-025",
+      "INC-026"
+    ],
+    "created_at": "2026-12-04T09:28:25+00:00",
+    "temperature": 0.0,
+    "cache": "off",
+    "complete": true
+  },
+  "summary": {
+    "n": 14,
+    "root_cause_f1": 0.242,
+    "evidence_recall": 0.143,
+    "risk_accuracy": 0.643,
+    "false_alarm_accuracy": 0.857,
+    "answered_rate": 0.929,
+    "false_positive_rate": 0.667,
+    "false_negative_rate": 0.0,
+    "gold_false_alarms": 3,
+    "debate_revised": 0,
+    "debate_rejected": 0,
+    "tot_switched": 0,
+    "tot_rejected": 0,
+    "crashed": 0,
+    "degraded": 1,
+    "llm_calls": 119,
+    "prompt_tokens": 128988,
+    "completion_tokens": 36211
+  },
+  "incidents": [
+    {
+      "incident_id": "INC-001",
+      "category": "cpu_exhaustion",
+      "difficulty": "easy",
+      "root_cause_f1": 0.167,
+      "evidence_recall": 0.333,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 9403,
+        "completion_tokens": 2500
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-002",
+      "category": "memory_leak",
+      "difficulty": "medium",
+      "root_cause_f1": 0.143,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 11393,
+        "completion_tokens": 2886
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-003",
+      "category": "cascading_failure",
+      "difficulty": "hard",
+      "root_cause_f1": 0.263,
+      "evidence_recall": 0.75,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 9547,
+        "completion_tokens": 2671
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-005",
+      "category": "db_pool_exhaustion",
+      "difficulty": "medium",
+      "root_cause_f1": 0.303,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 10780,
+        "completion_tokens": 2726
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-007",
+      "category": "network_partition",
+      "difficulty": "hard",
+      "root_cause_f1": 0.25,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 9820,
+        "completion_tokens": 2633
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-008",
+      "category": "third_party_outage",
+      "difficulty": "medium",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 548,
+        "completion_tokens": 430
+      },
+      "degraded": "investigation interrupted: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199770, Requested 1027. Please try again in 5m44.304s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}; final diagnosis failed (LLMUnavailable): openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-010",
+      "category": "tls_cert_expiry",
+      "difficulty": "easy",
+      "root_cause_f1": 0.167,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 8989,
+        "completion_tokens": 2462
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-012",
+      "category": "k8s_crashloop",
+      "difficulty": "medium",
+      "root_cause_f1": 0.345,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 9190,
+        "completion_tokens": 3086
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-015",
+      "category": "config_drift",
+      "difficulty": "hard",
+      "root_cause_f1": 0.326,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 9,
+        "prompt_tokens": 9566,
+        "completion_tokens": 2804
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-019",
+      "category": "false_alarm",
+      "difficulty": "easy",
+      "root_cause_f1": 0.154,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 10612,
+        "completion_tokens": 2641
+      },
+      "degraded": "",
+      "gold_false_alarm": true,
+      "claimed_false_alarm": true,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-021",
+      "category": "false_alarm_maintenance",
+      "difficulty": "medium",
+      "root_cause_f1": 0.256,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": false,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 10990,
+        "completion_tokens": 2786
+      },
+      "degraded": "",
+      "gold_false_alarm": true,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-022",
+      "category": "false_alarm_batch",
+      "difficulty": "medium",
+      "root_cause_f1": 0.353,
+      "evidence_recall": 0.333,
+      "risk_match": false,
+      "false_alarm_ok": false,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 8422,
+        "completion_tokens": 2898
+      },
+      "degraded": "",
+      "gold_false_alarm": true,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-025",
+      "category": "slow_memory_leak",
+      "difficulty": "hard",
+      "root_cause_f1": 0.298,
+      "evidence_recall": 0.25,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 10650,
+        "completion_tokens": 3003
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-026",
+      "category": "post_maintenance_regression",
+      "difficulty": "hard",
+      "root_cause_f1": 0.364,
+      "evidence_recall": 0.333,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 8,
+        "prompt_tokens": 9078,
+        "completion_tokens": 2685
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    }
+  ],
+  "measure": {
+    "INC-001": {
+      "calls": 9,
+      "cost_usd": 0.00131123,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 9,
+          "prompt_tokens": 9403,
+          "completion_tokens": 2500,
+          "cached_tokens": 3840,
+          "cost_usd": 0.001311225,
+          "priced": true
+        }
+      },
+      "latency_s": 24.875,
+      "wall_s": 24.97
+    },
+    "INC-002": {
+      "calls": 10,
+      "cost_usd": 0.00148987,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 10,
+          "prompt_tokens": 11393,
+          "completion_tokens": 2886,
+          "cached_tokens": 6144,
+          "cost_usd": 0.0014898749999999999,
+          "priced": true
+        }
+      },
+      "latency_s": 40.468,
+      "wall_s": 40.549
+    },
+    "INC-003": {
+      "calls": 9,
+      "cost_usd": 0.00132532,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 9,
+          "prompt_tokens": 9547,
+          "completion_tokens": 2671,
+          "cached_tokens": 5120,
+          "cost_usd": 0.0013253249999999998,
+          "priced": true
+        }
+      },
+      "latency_s": 28.277,
+      "wall_s": 28.326
+    },
+    "INC-005": {
+      "calls": 10,
+      "cost_usd": 0.0014343,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 10,
+          "prompt_tokens": 10780,
+          "completion_tokens": 2726,
+          "cached_tokens": 5120,
+          "cost_usd": 0.0014343,
+          "priced": true
+        }
+      },
+      "latency_s": 42.989,
+      "wall_s": 43.048
+    },
+    "INC-007": {
+      "calls": 9,
+      "cost_usd": 0.0013824,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 9,
+          "prompt_tokens": 9820,
+          "completion_tokens": 2633,
+          "cached_tokens": 3840,
+          "cost_usd": 0.0013824,
+          "priced": true
+        }
+      },
+      "latency_s": 46.908,
+      "wall_s": 46.962
+    },
+    "INC-008": {
+      "calls": 1,
+      "cost_usd": 0.0003402,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "prompt_tokens": 548,
+          "completion_tokens": 430,
+          "cached_tokens": 0,
+          "cost_usd": 0.0003402,
+          "priced": true
+        }
+      },
+      "latency_s": 1.443,
+      "wall_s": 2.222
+    },
+    "INC-010": {
+      "calls": 10,
+      "cost_usd": 0.00151927,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 9,
+          "prompt_tokens": 8989,
+          "completion_tokens": 2111,
+          "cached_tokens": 5632,
+          "cost_usd": 0.0010962749999999999,
+          "priced": true
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "prompt_tokens": 548,
+          "completion_tokens": 568,
+          "cached_tokens": 0,
+          "cost_usd": 0.000423,
+          "priced": true
+        }
+      },
+      "latency_s": 28.667,
+      "wall_s": 28.73
+    },
+    "INC-012": {
+      "calls": 10,
+      "cost_usd": 0.00173355,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 9,
+          "prompt_tokens": 9190,
+          "completion_tokens": 2811,
+          "cached_tokens": 4608,
+          "cost_usd": 0.00135975,
+          "priced": true
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "prompt_tokens": 548,
+          "completion_tokens": 486,
+          "cached_tokens": 0,
+          "cost_usd": 0.0003738,
+          "priced": true
+        }
+      },
+      "latency_s": 32.046,
+      "wall_s": 32.086
+    },
+    "INC-015": {
+      "calls": 10,
+      "cost_usd": 0.00170565,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 9,
+          "prompt_tokens": 9566,
+          "completion_tokens": 2482,
+          "cached_tokens": 4096,
+          "cost_usd": 0.00130845,
+          "priced": true
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "prompt_tokens": 548,
+          "completion_tokens": 525,
+          "cached_tokens": 0,
+          "cost_usd": 0.0003972,
+          "priced": true
+        }
+      },
+      "latency_s": 38.282,
+      "wall_s": 38.312
+    },
+    "INC-019": {
+      "calls": 12,
+      "cost_usd": 0.00253215,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-20b": {
+          "calls": 10,
+          "prompt_tokens": 10612,
+          "completion_tokens": 4363,
+          "cached_tokens": 4352,
+          "cost_usd": 0.0019416,
+          "priced": true
+        },
+        "openai/gpt-oss-120b": {
+          "calls": 2,
+          "prompt_tokens": 1725,
+          "completion_tokens": 553,
+          "cached_tokens": 0,
+          "cost_usd": 0.0005905499999999999,
+          "priced": true
+        }
+      },
+      "latency_s": 61.917,
+      "wall_s": 61.958
+    },
+    "INC-021": {
+      "calls": 10,
+      "cost_usd": 0.0033201,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 10,
+          "prompt_tokens": 10990,
+          "completion_tokens": 2786,
+          "cached_tokens": 0,
+          "cost_usd": 0.0033200999999999994,
+          "priced": true
+        }
+      },
+      "latency_s": 39.92,
+      "wall_s": 41.315
+    },
+    "INC-022": {
+      "calls": 8,
+      "cost_usd": 0.0028869,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 8,
+          "prompt_tokens": 8422,
+          "completion_tokens": 2898,
+          "cached_tokens": 1536,
+          "cost_usd": 0.0028868999999999995,
+          "priced": true
+        }
+      },
+      "latency_s": 50.546,
+      "wall_s": 51.998
+    },
+    "INC-025": {
+      "calls": 8,
+      "cost_usd": 0.0030729,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 8,
+          "prompt_tokens": 10650,
+          "completion_tokens": 3003,
+          "cached_tokens": 4352,
+          "cost_usd": 0.0030729,
+          "priced": true
+        }
+      },
+      "latency_s": 54.527,
+      "wall_s": 55.755
+    },
+    "INC-026": {
+      "calls": 8,
+      "cost_usd": 0.0026745,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 7,
+          "prompt_tokens": 8158,
+          "completion_tokens": 2625,
+          "cached_tokens": 2560,
+          "cost_usd": 0.0026067,
+          "priced": true
+        },
+        "openai/gpt-oss-20b": {
+          "calls": 1,
+          "prompt_tokens": 920,
+          "completion_tokens": 60,
+          "cached_tokens": 512,
+          "cost_usd": 6.78e-05,
+          "priced": true
+        }
+      },
+      "latency_s": 62.997,
+      "wall_s": 64.232
+    }
+  }
+}

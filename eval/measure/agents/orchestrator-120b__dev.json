@@ -1,0 +1,503 @@
+{
+  "meta": {
+    "config": "orchestrator-120b",
+    "agent": "llm_orchestrator",
+    "model": "groq/openai/gpt-oss-120b",
+    "set": "dev",
+    "incidents": [
+      "INC-001",
+      "INC-002",
+      "INC-003",
+      "INC-005",
+      "INC-007",
+      "INC-008",
+      "INC-010",
+      "INC-012",
+      "INC-015",
+      "INC-019",
+      "INC-021",
+      "INC-022",
+      "INC-025",
+      "INC-026"
+    ],
+    "created_at": "2026-12-04T08:58:35+00:00",
+    "temperature": 0.0,
+    "cache": "off",
+    "complete": true
+  },
+  "summary": {
+    "n": 14,
+    "root_cause_f1": 0.025,
+    "evidence_recall": 0.0,
+    "risk_accuracy": 0.429,
+    "false_alarm_accuracy": 0.786,
+    "answered_rate": 0.143,
+    "false_positive_rate": 1.0,
+    "false_negative_rate": 0.0,
+    "gold_false_alarms": 3,
+    "debate_revised": 0,
+    "debate_rejected": 0,
+    "tot_switched": 0,
+    "tot_rejected": 0,
+    "crashed": 0,
+    "degraded": 12,
+    "llm_calls": 27,
+    "prompt_tokens": 21827,
+    "completion_tokens": 11449
+  },
+  "incidents": [
+    {
+      "incident_id": "INC-001",
+      "category": "cpu_exhaustion",
+      "difficulty": "easy",
+      "root_cause_f1": 0.2,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 7647,
+        "completion_tokens": 4261
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-002",
+      "category": "memory_leak",
+      "difficulty": "medium",
+      "root_cause_f1": 0.148,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": true,
+      "error": "",
+      "usage": {
+        "calls": 10,
+        "prompt_tokens": 9606,
+        "completion_tokens": 5529
+      },
+      "degraded": "",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-003",
+      "category": "cascading_failure",
+      "difficulty": "hard",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 5,
+        "prompt_tokens": 3563,
+        "completion_tokens": 1064
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-005",
+      "category": "db_pool_exhaustion",
+      "difficulty": "medium",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-007",
+      "category": "network_partition",
+      "difficulty": "hard",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-008",
+      "category": "third_party_outage",
+      "difficulty": "medium",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-010",
+      "category": "tls_cert_expiry",
+      "difficulty": "easy",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 450,
+        "completion_tokens": 88
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-012",
+      "category": "k8s_crashloop",
+      "difficulty": "medium",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-015",
+      "category": "config_drift",
+      "difficulty": "hard",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-019",
+      "category": "false_alarm",
+      "difficulty": "easy",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": false,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": true,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-021",
+      "category": "false_alarm_maintenance",
+      "difficulty": "medium",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": false,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": true,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-022",
+      "category": "false_alarm_batch",
+      "difficulty": "medium",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": false,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": true,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-025",
+      "category": "slow_memory_leak",
+      "difficulty": "hard",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": true,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    },
+    {
+      "incident_id": "INC-026",
+      "category": "post_maintenance_regression",
+      "difficulty": "hard",
+      "root_cause_f1": 0.0,
+      "evidence_recall": 0.0,
+      "risk_match": false,
+      "false_alarm_ok": true,
+      "answered": false,
+      "error": "",
+      "usage": {
+        "calls": 1,
+        "prompt_tokens": 561,
+        "completion_tokens": 507
+      },
+      "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
+      "gold_false_alarm": false,
+      "claimed_false_alarm": false,
+      "debate_verdict": "",
+      "tot_verdict": ""
+    }
+  ],
+  "measure": {
+    "INC-001": {
+      "calls": 2,
+      "cost_usd": 0.00122715,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 2,
+          "prompt_tokens": 2537,
+          "completion_tokens": 1411,
+          "cached_tokens": 0,
+          "cost_usd": 0.0012271499999999998,
+          "priced": true
+        }
+      },
+      "latency_s": 22.872,
+      "wall_s": 67.737
+    },
+    "INC-002": {
+      "calls": 2,
+      "cost_usd": 0.00137265,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 2,
+          "prompt_tokens": 2747,
+          "completion_tokens": 1601,
+          "cached_tokens": 0,
+          "cost_usd": 0.00137265,
+          "priced": true
+        }
+      },
+      "latency_s": 29.591,
+      "wall_s": 90.582
+    },
+    "INC-003": {
+      "calls": 5,
+      "cost_usd": 0.00117285,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 5,
+          "prompt_tokens": 3563,
+          "completion_tokens": 1064,
+          "cached_tokens": 0,
+          "cost_usd": 0.00117285,
+          "priced": true
+        }
+      },
+      "latency_s": 4.245,
+      "wall_s": 4.558
+    },
+    "INC-005": {
+      "calls": 0,
+      "cost_usd": 0.0,
+      "unpriced_calls": 0,
+      "by_model": {},
+      "latency_s": 0,
+      "wall_s": 0.483
+    },
+    "INC-007": {
+      "calls": 0,
+      "cost_usd": 0.0,
+      "unpriced_calls": 0,
+      "by_model": {},
+      "latency_s": 0,
+      "wall_s": 0.533
+    },
+    "INC-008": {
+      "calls": 0,
+      "cost_usd": 0.0,
+      "unpriced_calls": 0,
+      "by_model": {},
+      "latency_s": 0,
+      "wall_s": 0.592
+    },
+    "INC-010": {
+      "calls": 1,
+      "cost_usd": 0.0001203,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "prompt_tokens": 450,
+          "completion_tokens": 88,
+          "cached_tokens": 0,
+          "cost_usd": 0.0001203,
+          "priced": true
+        }
+      },
+      "latency_s": 48.908,
+      "wall_s": 49.424
+    },
+    "INC-012": {
+      "calls": 0,
+      "cost_usd": 0.0,
+      "unpriced_calls": 0,
+      "by_model": {},
+      "latency_s": 0,
+      "wall_s": 0.561
+    },
+    "INC-015": {
+      "calls": 0,
+      "cost_usd": 0.0,
+      "unpriced_calls": 0,
+      "by_model": {},
+      "latency_s": 0,
+      "wall_s": 0.569
+    },
+    "INC-019": {
+      "calls": 0,
+      "cost_usd": 0.0,
+      "unpriced_calls": 0,
+      "by_model": {},
+      "latency_s": 0,
+      "wall_s": 0.505
+    },
+    "INC-021": {
+      "calls": 0,
+      "cost_usd": 0.0,
+      "unpriced_calls": 0,
+      "by_model": {},
+      "latency_s": 0,
+      "wall_s": 0.527
+    },
+    "INC-022": {
+      "calls": 0,
+      "cost_usd": 0.0,
+      "unpriced_calls": 0,
+      "by_model": {},
+      "latency_s": 0,
+      "wall_s": 0.496
+    },
+    "INC-025": {
+      "calls": 0,
+      "cost_usd": 0.0,
+      "unpriced_calls": 0,
+      "by_model": {},
+      "latency_s": 0,
+      "wall_s": 53.715
+    },
+    "INC-026": {
+      "calls": 1,
+      "cost_usd": 0.00038835,
+      "unpriced_calls": 0,
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "prompt_tokens": 561,
+          "completion_tokens": 507,
+          "cached_tokens": 0,
+          "cost_usd": 0.00038835,
+          "priced": true
+        }
+      },
+      "latency_s": 14.91,
+      "wall_s": 15.19
+    }
+  }
+}
