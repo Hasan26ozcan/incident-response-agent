@@ -421,3 +421,44 @@ class TestReportEdges:
             cfg, "lab", tmp_path, ids=["LAB-001"], resume=True, client_factory=factory, adapter_factory=oracle_adapter
         )
         assert len(trace.read_text().splitlines()) >= n
+
+
+class TestDegradedRows:
+    """A provider limit (429) turns every worker into a degraded fallback: that is not a measurement."""
+
+    @staticmethod
+    def _row(i: str, f1: float, degraded: str = "", error: str = "") -> dict:
+        base = dict.fromkeys(rep.METRICS, 0.0)
+        base.update(incident_id=i, error=error, degraded=degraded, root_cause_f1=f1)
+        return base
+
+    def test_degraded_rows_do_not_count_in_quality_means(self):
+        run = {
+            "meta": {},
+            "incidents": [self._row("a", 1.0), self._row("b", 0.0, degraded="all workers failed: 429")],
+        }
+        s = rep.summarize_run(run)
+        assert (
+            s["root_cause_f1"] == 1.0 and s["degraded"] == 1 and s["valid"] == 1 and s["crashed"] == 0 and s["n"] == 2
+        )
+
+    def test_all_degraded_is_reported_as_zero_valid(self):
+        run = {"meta": {}, "incidents": [self._row("a", 0.0, degraded="x"), self._row("b", 0.0, degraded="y")]}
+        assert rep.summarize_run(run)["valid"] == 0
+
+    def test_transient_degraded_is_rerun_on_resume_but_a_real_one_is_kept(self):
+        from incident_agent.measure.runner import _transient
+
+        assert _transient({"degraded": "all workers failed: log: LLMUnavailable ... Error code: 429"})
+        assert _transient({"degraded": "investigation interrupted: Rate limit reached"})
+        assert not _transient({"degraded": ""})
+        assert not _transient({"degraded": "synthesis failed (ValidationError): bad schema"})
+
+
+def test_sequential_env_switches_off_parallel_workers(monkeypatch):
+    from incident_agent.agents.llm_orchestrator import LLMOrchestrator
+
+    monkeypatch.delenv("INCIDENT_SEQUENTIAL", raising=False)
+    assert LLMOrchestrator(ScriptedClient([])).parallel is True
+    monkeypatch.setenv("INCIDENT_SEQUENTIAL", "1")
+    assert LLMOrchestrator(ScriptedClient([])).parallel is False

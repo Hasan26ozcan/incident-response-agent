@@ -29,6 +29,15 @@ def result_file(out: Path, config: Config, set_name: str) -> Path:
     return out / f"{config.name}__{set_name}.json"
 
 
+_TRANSIENT = ("429", "rate limit", "llmunavailable", "interrupted", "timed out", "timeout")
+
+
+def _transient(row: dict[str, Any]) -> bool:
+    """A degraded fallback caused by a provider limit is not a finished measurement: --resume runs it again."""
+    why = str(row.get("degraded") or "").lower()
+    return bool(why) and any(t in why for t in _TRANSIENT)
+
+
 def _incident_cost(spans: list[Any], trace_id: str, prices: PriceTable) -> dict[str, Any]:
     rows = [
         {
@@ -78,7 +87,7 @@ def run_config(
         old = json.loads(path.read_text())
         extras = dict(old.get("measure", {}))
         for row in old["incidents"]:
-            if not row["error"]:
+            if not row["error"] and not _transient(row):
                 done[row["incident_id"]] = harness.IncidentScore(**row)
     elif trace_file.exists():
         trace_file.unlink()

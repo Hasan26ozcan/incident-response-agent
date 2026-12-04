@@ -28,16 +28,23 @@ def bootstrap_ci(values: list[float], seed: int = 7) -> tuple[float, float]:
     return (round(means[int(0.025 * N_BOOT)], 3), round(means[int(0.975 * N_BOOT) - 1], 3))
 
 
+def _ok(row: dict[str, Any]) -> bool:
+    """A row counts for quality only if it did not crash and was not a flagged fallback (degraded)."""
+    return not row["error"] and not row.get("degraded")
+
+
 def rows_of(run: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {r["incident_id"]: r for r in run["incidents"]}
 
 
 def summarize_run(run: dict[str, Any]) -> dict[str, Any]:
-    inc = [r for r in run["incidents"] if not r["error"]]
+    inc = [r for r in run["incidents"] if not r["error"] and not r.get("degraded")]
     ex = run.get("measure", {})
     out: dict[str, Any] = {
         "n": len(run["incidents"]),
         "crashed": sum(bool(r["error"]) for r in run["incidents"]),
+        "degraded": sum(bool(r.get("degraded")) and not r["error"] for r in run["incidents"]),
+        "valid": len(inc),
         "complete": run["meta"].get("complete", False),
     }
     for m in METRICS:
@@ -58,7 +65,7 @@ def summarize_run(run: dict[str, Any]) -> dict[str, Any]:
 def paired(ref: dict[str, Any], other: dict[str, Any], metric: str = "root_cause_f1") -> dict[str, Any]:
     a, b = rows_of(ref), rows_of(other)
     common = sorted(set(a) & set(b))
-    diffs = [float(b[i][metric]) - float(a[i][metric]) for i in common if not a[i]["error"] and not b[i]["error"]]
+    diffs = [float(b[i][metric]) - float(a[i][metric]) for i in common if _ok(a[i]) and _ok(b[i])]
     wins, losses = sum(d > 0.02 for d in diffs), sum(d < -0.02 for d in diffs)
     return {
         "n": len(diffs),
@@ -121,8 +128,8 @@ def render_markdown(rep: dict[str, Any]) -> str:
         lines += [
             f"## {set_name} set (reference: {sec['reference']})",
             "",
-            "| config | model | n | crashed | F1 [95% CI] | evid. recall | risk acc | false-alarm acc | $/incident | latency s (mean/max) | vs ref (F1 diff, W/T/L) |",
-            "|---|---|---|---|---|---|---|---|---|---|---|",
+            "| config | model | n | crashed | degraded | F1 [95% CI] | evid. recall | risk acc | false-alarm acc | $/incident | latency s (mean/max) | vs ref (F1 diff, W/T/L) |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         for name, e in sec["configs"].items():
             s = e["summary"]
@@ -133,7 +140,7 @@ def render_markdown(rep: dict[str, Any]) -> str:
                 else "-"
             )
             lines.append(
-                f"| {name} | {e['model']} | {s['n']} | {s['crashed']} | {s['root_cause_f1']:.3f} [{s['root_cause_f1_ci'][0]:.2f},{s['root_cause_f1_ci'][1]:.2f}] | "
+                f"| {name} | {e['model']} | {s['n']} | {s['crashed']} | {s['degraded']} | {s['root_cause_f1']:.3f} [{s['root_cause_f1_ci'][0]:.2f},{s['root_cause_f1_ci'][1]:.2f}] | "
                 f"{s['evidence_recall']:.3f} | {s['risk_match']:.3f} | {s['false_alarm_ok']:.3f} | {s['cost_usd_per_incident']:.5f}"
                 f"{' (+' + str(s['unpriced_calls']) + ' unpriced calls)' if s['unpriced_calls'] else ''} | {s['latency_s_mean']}/{s['latency_s_max']} | {vs} |"
             )

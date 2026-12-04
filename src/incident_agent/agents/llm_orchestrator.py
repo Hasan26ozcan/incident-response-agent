@@ -15,6 +15,7 @@ Config errors (bad key, unknown model) are deliberately NOT swallowed: they must
 from __future__ import annotations
 
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any, Literal
@@ -112,7 +113,8 @@ class LLMOrchestrator:
         risk_guard: bool = False,
     ) -> None:
         self.client = client
-        self.parallel = parallel
+        # INCIDENT_SEQUENTIAL=1 runs workers one after another: free tiers answer parallel bursts with 429
+        self.parallel = parallel and os.environ.get("INCIDENT_SEQUENTIAL") != "1"
         self.use_llm_triage = use_llm_triage
         self.temperature = temperature
         self.max_repairs = max_repairs

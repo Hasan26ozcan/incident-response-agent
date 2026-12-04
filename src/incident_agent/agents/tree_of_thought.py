@@ -26,6 +26,7 @@ A branch, the hypothesize call or the solve call may fail: the existing diagnosi
 from __future__ import annotations
 
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any, Literal
@@ -221,7 +222,8 @@ class TreeOfThought:
     ) -> None:
         self.client = client
         self.n_branches = max(2, n_branches)
-        self.parallel = parallel
+        # INCIDENT_SEQUENTIAL=1 runs workers one after another: free tiers answer parallel bursts with 429
+        self.parallel = parallel and os.environ.get("INCIDENT_SEQUENTIAL") != "1"
         self.temperature = temperature
         self.max_repairs = max_repairs
         self.branch_max_steps = branch_max_steps
