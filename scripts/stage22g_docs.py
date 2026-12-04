@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """Stage 22g: put the real measurements (2026-12-04) into README, ROADMAP and the release notes.
 
 Idempotent: every replacement asserts that the old text is present (or the new text already is).
@@ -17,9 +18,7 @@ def sub(path: Path, old: str, new: str) -> None:
     if new in s:
         return
     if old not in s:
-        sys.exit(
-            f"{path.name}: expected text not found, nothing changed for this block:\n{old[:90]}..."
-        )
+        sys.exit(f"{path.name}: expected text not found, nothing changed for this block:\n{old[:90]}...")
     path.write_text(s.replace(old, new, 1), encoding="utf-8")
 
 
@@ -70,13 +69,8 @@ What this does and does not say:
 """
 txt = README.read_text(encoding="utf-8")
 if "**Single ReAct agent, Groq" not in txt:
-    if (
-        "**Real model on the fault lab**" not in txt
-        or "* Retrieval (Stages 10" not in txt
-    ):
-        sys.exit(
-            "README.md: measured-results block not found, nothing changed for this block"
-        )
+    if "**Real model on the fault lab**" not in txt or "* Retrieval (Stages 10" not in txt:
+        sys.exit("README.md: measured-results block not found, nothing changed for this block")
     start, end = (
         txt.index("**Real model on the fault lab**"),
         txt.index("* Retrieval (Stages 10"),
