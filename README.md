@@ -9,11 +9,10 @@ It is built eval-first as a 23-stage portfolio project, on **free-tier APIs only
 Every claim in this repository is meant to be backed by a measured number, and where nothing was measured the
 tables below say so.
 
-> **Honest summary (2026-12-04).** The engineering is complete and verified end to end: ~2,550 tests, a 10-step
+> **Honest summary (2026-12-05).** The engineering is complete and verified end to end: ~2,550 tests, a 10-step
 > whole-system acceptance run (offline, scripted model), a 33-attack security suite with 0 open vulnerabilities, strict typing on three
 > platforms, and a green CI. The **diagnostic quality is measured but modest**: the single ReAct agent on a real model
-> scores token-overlap F1 0.31 on the 14-incident dev set and 0.35 on the 5 real fault-lab incidents (risk-class accuracy
-> 0.71 and 0.60). The multi-agent designs could not be measured because the free provider quota ran out. Treat it as an
+> scores token-overlap F1 0.31 on the 14-incident dev set and 0.35 on the 5 real fault-lab incidents (risk-class accuracy 0.71 and 0.60). On the sealed test split, opened once, it scores 0.32 (n=14, risk-class accuracy 0.57). The multi-agent designs could not be measured because the free provider quota ran out. Treat it as an
 > advisory tool that is proven *safe and wired*, with *moderate, small-sample accuracy*. See [Measured results](#measured-results).
 
 ![Architecture overview](./docs/architecture/overview.svg)
@@ -123,6 +122,7 @@ All numbers come from real runs, in [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS
 |---|---:|---|---:|---:|---:|---:|---|
 | dev (synthetic, 14) | 14 | 0.310 [0.26, 0.36] | 0.321 | 0.714 | 0.857 | $0.0029 | 48 s / 98 s |
 | lab (real processes, 5) | 5 | 0.346 [0.25, 0.44] | 0.266 | 0.600 | 1.000 | $0.0029 | 42 s / 49 s |
+| **test (sealed, opened once, 14)** | 14 | 0.324 (interval not computed) | 0.351 | 0.571 | 0.929 | not recorded | not recorded |
 
 **Other configurations** (F1 over the *valid* incidents only; a valid incident is one that neither crashed nor fell back to a degraded answer):
 
@@ -132,7 +132,8 @@ All numbers come from real runs, in [`docs/MEASUREMENTS.md`](./docs/MEASUREMENTS
 | cascade 20b → 120b | dev | 13 / 14 | 0.261 |
 | `gpt-oss-20b` alone | lab | 4 / 5 | 0.381 |
 | cascade 20b → 120b | lab | 3 / 5 | 0.421 (3 incidents, not comparable) |
-| orchestrator + workers | dev / lab | 2 / 14 and 0 / 5 | **not measured** (HTTP 429 on every worker) |
+| orchestrator + workers | dev | 5 / 14 | 0.245 (5 incidents only, not comparable) |
+| orchestrator + workers | lab | 0 / 5 | **not measured** (HTTP 429 on every worker) |
 | hierarchical swarm | dev / lab | 0 / 14 and 0 / 5 | **not measured** (HTTP 429 on every worker) |
 
 What this does and does not say:
@@ -142,7 +143,8 @@ What this does and does not say:
 * **Orchestrator and swarm: no result.** Both were run twice (the second time with sequential workers); the free Groq quota answered 429 to nearly every call, and the system correctly recorded those answers as *degraded*, not as scores. The multi-agent designs are implemented and tested, but whether they beat one agent is **unknown**.
 * **Risk-class accuracy 0.60 on the real lab** is the number to improve first: it decides when a human must be asked.
 * n = 14 and n = 5. Repeating the lab run gave F1 0.409 once and 0.346 once with the same agent, so differences of a few points are noise.
-* **Not measured:** the Gemma 4 free models (shared upstream quota, HTTP 429), debate and tree-of-thought with a real model, and the sealed test split (never opened).
+* **Sealed test split:** opened once on 2026-12-05 (logged in `eval/test_openings.log`), single ReAct agent, no tuning afterwards. F1 0.324 against 0.310 on dev, so the agent does not look over-fitted to the dev set; risk-class accuracy 0.571 (dev 0.714) is lower, and with n=14 that gap is within noise.
+* **Not measured:** the Gemma 4 free models (shared upstream quota, HTTP 429), the swarm, debate and tree-of-thought with a real model, and any multi-agent design on the test split.
 * Retrieval (Stages 10–11) and episodic memory (Stage 12) have dev-set numbers in `docs/RESULTS.md` with a hashing
   embedder; a real embedder run is pending.
 
@@ -246,7 +248,7 @@ Full runbook: [`docs/EVAL.md`](./docs/EVAL.md). In short:
 3. Compare runs with paired bootstrap intervals: `python -m incident_agent.eval.compare <run_a> <run_b>`.
 4. Real-world campaigns: `python -m incident_agent.measure plan|run|report <campaign>` (campaigns: `smoke`, `models`, `cascade`, `agents`, `openrouter`).
 5. The CI gate: `python -m incident_agent.agenteval run`, compared with `eval/agentic/baseline.json`.
-6. The **test** split is opened only at milestones, and every opening is logged in `eval/test_openings.log`. It has not been opened yet.
+6. The **test** split is opened only at milestones, and every opening is logged in `eval/test_openings.log`. It was opened once, on 2026-12-05, for the single ReAct agent.
 
 ## Two code lines
 

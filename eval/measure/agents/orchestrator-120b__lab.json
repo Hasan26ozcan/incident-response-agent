@@ -11,7 +11,7 @@
       "LAB-004",
       "LAB-005"
     ],
-    "created_at": "2026-12-04T09:06:43+00:00",
+    "created_at": "2026-12-05T09:31:52+00:00",
     "temperature": 0.0,
     "cache": "off",
     "complete": true
@@ -32,9 +32,9 @@
     "tot_rejected": 0,
     "crashed": 0,
     "degraded": 5,
-    "llm_calls": 0,
-    "prompt_tokens": 0,
-    "completion_tokens": 0
+    "llm_calls": 1,
+    "prompt_tokens": 577,
+    "completion_tokens": 621
   },
   "incidents": [
     {
@@ -90,9 +90,9 @@
       "answered": false,
       "error": "",
       "usage": {
-        "calls": 0,
-        "prompt_tokens": 0,
-        "completion_tokens": 0
+        "calls": 1,
+        "prompt_tokens": 577,
+        "completion_tokens": 621
       },
       "degraded": "all workers failed: log: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; metrics: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per; deploy: LLMUnavailable: openai/gpt-oss-120b: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kwqfw8fpf80b6qaqrx425b2d` service tier `on_demand` on tokens per",
       "gold_false_alarm": false,
@@ -150,7 +150,7 @@
       "unpriced_calls": 0,
       "by_model": {},
       "latency_s": 0,
-      "wall_s": 0.475
+      "wall_s": 0.372
     },
     "LAB-002": {
       "calls": 0,
@@ -158,15 +158,24 @@
       "unpriced_calls": 0,
       "by_model": {},
       "latency_s": 0,
-      "wall_s": 0.485
+      "wall_s": 0.461
     },
     "LAB-003": {
-      "calls": 0,
-      "cost_usd": 0.0,
+      "calls": 1,
+      "cost_usd": 0.00043995,
       "unpriced_calls": 0,
-      "by_model": {},
-      "latency_s": 0,
-      "wall_s": 0.522
+      "by_model": {
+        "openai/gpt-oss-120b": {
+          "calls": 1,
+          "prompt_tokens": 577,
+          "completion_tokens": 621,
+          "cached_tokens": 256,
+          "cost_usd": 0.00043994999999999993,
+          "priced": true
+        }
+      },
+      "latency_s": 1.783,
+      "wall_s": 2.017
     },
     "LAB-004": {
       "calls": 0,
@@ -174,7 +183,7 @@
       "unpriced_calls": 0,
       "by_model": {},
       "latency_s": 0,
-      "wall_s": 0.496
+      "wall_s": 0.395
     },
     "LAB-005": {
       "calls": 0,
@@ -182,7 +191,7 @@
       "unpriced_calls": 0,
       "by_model": {},
       "latency_s": 0,
-      "wall_s": 0.489
+      "wall_s": 56.655
     }
   }
 }

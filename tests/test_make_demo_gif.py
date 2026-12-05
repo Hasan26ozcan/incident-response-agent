@@ -24,4 +24,4 @@ def test_colours_follow_the_meaning_of_the_line():
 
 def test_script_is_a_thin_wrapper_over_the_real_demo():
     text = SCRIPT.read_text(encoding="utf-8")
-    assert "scripts" in text and "demo.py" in text and "incident-demo" in text
+    assert "scripts" in text and "demo.py" in text and "incident-(?:svc-)?demo-" in text

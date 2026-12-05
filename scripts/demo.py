@@ -70,17 +70,32 @@ def main() -> int:
         print(f"unknown incident {a.incident}; choose one of {', '.join(ROOT_CAUSES)}")
         return 2
     try:
-        head(1, "A safe incident, handled end to end (LAB-003, read-only fix)")
+        head(
+            1,
+            "A safe incident, handled end to end (LAB-003)"
+            if a.live
+            else "A safe incident, handled end to end (LAB-003, read-only fix)",
+        )
         show(run("LAB-003", "shadow", root / "a", a.live), "shadow")
 
         head(2, f"A risky fix is NOT executed in shadow mode ({a.incident})")
-        show(run(a.incident, "shadow", root / "b", a.live), "shadow")
-        print("  -> high-risk commands only ever run as a dry run here; nothing was changed.")
+        risky = run(a.incident, "shadow", root / "b", a.live)
+        show(risky, "shadow")
+        if risky.execution.get("mode") == "dry_run":
+            print("  -> high-risk commands only ever run as a dry run here; nothing was changed.")
+        else:
+            print("  -> this model proposed a command the policy treated as low risk, so it ran; read the plan above.")
 
         head(3, f"Assist mode waits for a human ({a.incident})")
-        show(run(a.incident, "assist", root / "c", a.live), "assist")
-        print("  -> the run is parked as a durable signal. It needs a sealed, single-use, command-bound approval.")
-        print("     The approve-and-apply-once path (also after a restart) is exercised by the acceptance run below.")
+        parked = run(a.incident, "assist", root / "c", a.live)
+        show(parked, "assist")
+        if parked.status == "waiting":
+            print("  -> the run is parked as a durable signal. It needs a sealed, single-use, command-bound approval.")
+            print(
+                "     The approve-and-apply-once path (also after a restart) is exercised by scripts/demo_service.py."
+            )
+        else:
+            print("  -> this model's plan did not need an approval, so nothing was parked; read the plan above.")
     except Exception as exc:  # LLMConfigError / LLMUnavailable etc.
         print(f"\nDemo stopped: {type(exc).__name__}: {exc}")
         if a.live:

@@ -2,27 +2,23 @@
 
 Quality = token-overlap F1 against gold root cause (a crude metric; see docs). 95% intervals are bootstrap over incidents.
 
-## dev set (reference: react-20b)
+## dev set (reference: orchestrator-120b)
 
 | config | model | n | crashed | degraded | F1 [95% CI] | evid. recall | risk acc | false-alarm acc | $/incident | latency s (mean/max) | vs ref (F1 diff, W/T/L) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| react-20b | groq/openai/gpt-oss-20b | 14 | 0 | 5 | 0.228 [0.15,0.30] | 0.204 | 0.333 | 0.889 | 0.00103 | 34.94/85.81 | - |
-| react-cascade | cascade:groq/openai/gpt-oss-20b>groq/openai/gpt-oss-120b | 14 | 0 | 1 | 0.261 [0.22,0.30] | 0.154 | 0.692 | 0.846 | 0.00191 | 39.56/63.0 | +0.007 [-0.066,+0.096], 3/2/4 |
-
-**react-cascade (cascade):** 68.5% of calls reached the strong model; cost $0.026728 vs always-strong $0.014427 (saving -85.3%).
-A saving only counts if quality is not lower: check the F1 row and the W/T/L column above.
+| orchestrator-120b | groq/openai/gpt-oss-120b | 14 | 0 | 9 | 0.245 [0.18,0.31] | 0.200 | 0.800 | 1.000 | 0.00178 | 39.04/156.37 | - |
+| react-120b | groq/openai/gpt-oss-120b | 14 | 0 | 0 | 0.310 [0.26,0.36] | 0.321 | 0.714 | 0.857 | 0.00288 | 47.75/98.03 | +0.096 [-0.026,+0.218], 3/0/2 |
+| swarm-120b | groq/openai/gpt-oss-120b | 14 | 0 | 14 | 0.000 [0.00,0.00] | 0.000 | 0.000 | 0.000 | 0.00004 | 7.49/54.76 | +0.000 [+0.000,+0.000], 0/0/0 |
 
 > Sample size 14: differences of a few points are within noise. Treat rankings as indicative, not proven.
 
-## lab set (reference: react-20b)
+## lab set (reference: orchestrator-120b)
 
 | config | model | n | crashed | degraded | F1 [95% CI] | evid. recall | risk acc | false-alarm acc | $/incident | latency s (mean/max) | vs ref (F1 diff, W/T/L) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| react-20b | groq/openai/gpt-oss-20b | 5 | 0 | 1 | 0.381 [0.19,0.55] | 0.250 | 0.750 | 1.000 | 0.00130 | 47.86/79.75 | - |
-| react-cascade | cascade:groq/openai/gpt-oss-20b>groq/openai/gpt-oss-120b | 5 | 0 | 2 | 0.421 [0.31,0.59] | 0.444 | 0.333 | 1.000 | 0.00195 | 37.2/86.47 | -0.047 [-0.072,-0.022], 0/0/2 |
-
-**react-cascade (cascade):** 8.0% of calls reached the strong model; cost $0.009753 vs always-strong $0.006504 (saving -49.9%).
-A saving only counts if quality is not lower: check the F1 row and the W/T/L column above.
+| orchestrator-120b | groq/openai/gpt-oss-120b | 5 | 0 | 5 | 0.000 [0.00,0.00] | 0.000 | 0.000 | 0.000 | 0.00009 | 0.36/1.78 | - |
+| react-120b | groq/openai/gpt-oss-120b | 5 | 0 | 0 | 0.346 [0.25,0.44] | 0.266 | 0.600 | 1.000 | 0.00288 | 42.24/48.65 | +0.000 [+0.000,+0.000], 0/0/0 |
+| swarm-120b | groq/openai/gpt-oss-120b | 5 | 0 | 5 | 0.000 [0.00,0.00] | 0.000 | 0.000 | 0.000 | 0.00002 | 11.69/58.45 | +0.000 [+0.000,+0.000], 0/0/0 |
 
 > Sample size 5: differences of a few points are within noise. Treat rankings as indicative, not proven.
 
