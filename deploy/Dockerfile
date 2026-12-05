@@ -2,9 +2,12 @@ FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 INCIDENT_SERVICE_DIR=/state
 WORKDIR /app
 # Same base-image hardening as docker/sandbox/Dockerfile: patched zlib1g/libzstd1; setuptools/wheel carry vendored CVEs.
-# hadolint ignore=DL3008
+# Patch level: apply every security fix Debian has published since the base image was built (Trivy flagged
+# OpenSSL, zlib and zstd in turn). DL3005 is ignored on purpose: a hand-kept package list goes stale with the
+# next CVE.
+# hadolint ignore=DL3005
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade zlib1g libzstd1 \
+    && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && pip uninstall -y setuptools wheel
 COPY pyproject.toml README.md ./

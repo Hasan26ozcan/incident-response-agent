@@ -19,12 +19,15 @@ RUN groupadd --gid 1000 sandbox \
     && useradd --uid 1000 --gid 1000 --create-home --shell /bin/bash sandbox
 
 # Security fix level of the base image: pick up Debian's patched zlib1g and libzstd1 (Trivy flagged the versions that ship
-# in the python:3.11-slim layer). --only-upgrade changes already-installed packages and adds nothing, so a version pin
-# (DL3008) would only go stale. setuptools and wheel are not needed to run commands and carry vendored copies of
+# in the python:3.11-slim layer). Upgrading changes already-installed packages and adds nothing, so no version pin is needed.
+# setuptools and wheel are not needed to run commands and carry vendored copies of
 # jaraco.context and wheel with open CVEs, so they are removed.
-# hadolint ignore=DL3008
+# Patch level: apply every security fix Debian has published since the base image was built (Trivy flagged
+# OpenSSL, zlib and zstd in turn). DL3005 is ignored on purpose: a hand-kept package list goes stale with the
+# next CVE.
+# hadolint ignore=DL3005
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade zlib1g libzstd1 \
+    && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && pip uninstall -y setuptools wheel
 

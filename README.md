@@ -49,6 +49,9 @@ incident ─ triage ─ diagnose ─ plan_action ─ approval ─ execute ─ re
 
 ### 0. See it work in one command
 
+![Offline demo: a safe incident, a risky fix refused in shadow mode, assist mode waiting for a human, the security suite](./docs/demo.gif)
+
+
 ```powershell
 .\scripts\demo.ps1            # Windows; Linux/macOS: ./scripts/demo.sh   (add -Live / --live for the real model)
 ```
@@ -56,6 +59,17 @@ incident ─ triage ─ diagnose ─ plan_action ─ approval ─ execute ─ re
 About ten seconds, no key. It handles a safe incident end to end, shows a risky fix refused in shadow mode (dry run),
 shows assist mode waiting for a human, and prints the 33-attack security summary. Offline it uses a **scripted model
 with canned answers**, so it shows the machinery, not model quality; quality numbers are in the measured results below.
+
+**Human approval, end to end.** A real service on a loopback port, a risky rollback parked until a person
+approves it. The service is stopped and restarted while the request is open; the approval is refused with a service
+token and with the wrong command fingerprint; the action is applied exactly once and a replay is refused. (Scripted
+model: this shows the safety machinery, not model quality.) Re-run it with `python scripts/demo_service.py`.
+
+![Approval over HTTP: restart-safe, sealed, applied exactly once](./docs/demo-approval.gif)
+
+**The dashboard** with two runs: a safe incident that completed, and a risky fix waiting for a human.
+
+![Dashboard: one completed run, one run waiting for approval](./docs/dashboard.png)
 
 ### 1. Without any API key (offline)
 
